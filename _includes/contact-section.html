@@ -2,10 +2,10 @@
   <div class="contact-copy" data-reveal>
     <p class="eyebrow">{% if page.url == '/' %}04 / {% endif %}Let’s talk</p>
     {% if page.url == '/contact/' %}<h1 id="contact-title">Something in mind?<br> <em>I’d love to hear it.</em></h1>{% else %}<h2 id="contact-title">Something in mind?<br> <em>I’d love to hear it.</em></h2>{% endif %}
-    <p class="contact-intro">Tell me about a project, an opportunity, or just say hello. A few lines are enough to start.</p>
+    <p class="contact-intro">Tell me what you are building, where the work stands, and the engineering help you need. A few lines are enough to start.</p>
     <div class="opportunities">
-      <div>{% include icons/symbol.html kind="globe" %}<p><strong>Have a project?</strong>Available for remote freelance work.</p></div>
-      <div>{% include icons/symbol.html kind="briefcase" %}<p><strong>Growing your team?</strong>Open to full-time roles: remote, hybrid, or on-site.</p></div>
+      <div>{% include icons/symbol.html kind="globe" %}<p><strong>Have a project?</strong>Available for agency collaborations and product builds.</p></div>
+      <div>{% include icons/symbol.html kind="briefcase" %}<p><strong>Growing your team?</strong>Open to full-time engineering roles: remote, hybrid, or on-site.</p></div>
     </div>
     <p class="contact-location">Based in New York City. I collaborate remotely with teams worldwide.</p>
   </div>
@@ -21,8 +21,8 @@
     <label>Let’s talk about…
       <select name="inquiry" required>
         <option value="" disabled selected>Choose a topic</option>
-        <option value="Freelance project">Building something together</option>
-        <option value="Full-time opportunity">Joining your team</option>
+        <option value="Freelance project">Agency or product project</option>
+        <option value="Full-time opportunity">Full-time engineering role</option>
         <option value="Other inquiry">Just saying hello</option>
       </select>
     </label>

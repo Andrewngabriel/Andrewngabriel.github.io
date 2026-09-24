@@ -1,5 +1,18 @@
 <div class="capability-visual capability-visual--{{ include.kind }}" aria-hidden="true">
-  {% if include.kind == 'web' %}
+  {% if include.kind == 'systems' %}
+  <svg viewBox="0 0 320 210" fill="none" stroke="currentColor" stroke-width="1.5">
+    <path class="scene-flow" d="M107 105h26m-6-6 6 6-6 6m61-6h26m-6-6 6 6-6 6"/>
+    <rect class="scene-base" x="25" y="56" width="82" height="99" rx="9"/>
+    <path d="M25 77h82M38 67h10M56 67h10M39 93h52M39 105h36M39 127h24"/>
+    <rect class="scene-accent" x="75" y="121" width="18" height="18" rx="4" stroke="none"/>
+    <rect class="scene-panel" x="133" y="68" width="55" height="74" rx="9"/>
+    <path d="m146 92-7 13 7 13m29-26 7 13-7 13m-10-28-10 31"/>
+    <rect class="scene-base" x="214" y="58" width="82" height="96" rx="9"/>
+    <ellipse cx="255" cy="80" rx="27" ry="8"/>
+    <path d="M228 80v48c0 11 54 11 54 0V80m-54 24c0 11 54 11 54 0"/>
+  </svg>
+  <span class="scene-label">Interface / API / Data</span>
+  {% elsif include.kind == 'web' %}
   <svg viewBox="0 0 320 210" fill="none" stroke="currentColor" stroke-width="1.5">
     <rect class="scene-base" x="35" y="30" width="235" height="150" rx="8"/>
     <path d="M35 53h235"/><circle cx="48" cy="42" r="2"/><circle cx="57" cy="42" r="2"/><circle cx="66" cy="42" r="2"/>

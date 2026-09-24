@@ -11,7 +11,7 @@
     <div class="nav-socials" aria-label="Social profiles">
       <a href="{{ site.linkedin }}" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (opens in a new tab)" title="LinkedIn"><span class="social-icon" aria-hidden="true">{% include icons/_linkedin.html %}</span></a>
       <a href="{{ site.github }}" target="_blank" rel="noopener noreferrer" aria-label="GitHub (opens in a new tab)" title="GitHub"><span class="social-icon social-icon--github" aria-hidden="true">{% include icons/_github.html %}</span></a>
-      <a href="{{ site.twitter }}" target="_blank" rel="noopener noreferrer" aria-label="X (opens in a new tab)" title="X"><span class="social-icon" aria-hidden="true">{% include icons/x.html %}</span></a>
+      <a href="{{ site.twitter }}" target="_blank" rel="noopener noreferrer" aria-label="@{{ site.twitter_username }} on X (opens in a new tab)" title="@{{ site.twitter_username }} on X"><span class="social-icon" aria-hidden="true">{% include icons/x.html %}</span></a>
     </div>
     <a class="nav-contact" {% if page.url == "/contact/" %}aria-current="page"{% endif %} href="{{ '/#contact' | relative_url }}">Contact {% include icons/arrow.html %}</a>
   </nav>

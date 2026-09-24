@@ -21,15 +21,15 @@
 title: Andrew Gabriel
 email: info@andrewtechful.com
 description: >- # this means to ignore newlines until "baseurl:"
-  Andrew Gabriel is a New York City software engineer with 8+ years of experience
-  across HBO Max, Red Antler, and independent products. Web, mobile, and AI development.
+  Andrew Gabriel is a New York City software engineer for agencies and product teams.
+  Full-stack development, frontend engineering, backend systems, and practical AI integrations.
 baseurl: "" # the subpath of your site, e.g. /blog
 url: "https://andrewtechful.com" # the base hostname & protocol for your site, e.g. http://example.com
 twitter_username: nimbleglide
 github_username: andrewngabriel
 linkedin: https://www.linkedin.com/in/andrewngabriel
 github: https://github.com/Andrewngabriel
-twitter: https://twitter.com/alphangolf
+twitter: https://x.com/nimbleglide
 
 # Build settings
 plugins:

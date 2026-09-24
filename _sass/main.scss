@@ -176,12 +176,15 @@ a.brand-logo:hover > img,a.brand-logo:hover > .wbd-lockup { transform: translate
 .capability-list p { font-size: 16px; max-width: 32ch; }
 .capability-tools { line-height: 1.6; }
 .capability-visual { position: relative; background: #f5d7c2; border-radius: 6px; overflow: hidden; color: #92462b; }
+.capability-visual--systems { background: #e2e8df; color: #345344; }
 .capability-visual--mobile { background: #cde2ee; color: #235570; }
 .capability-visual--motion { background: #f7dfc0; color: #81502a; }
 .capability-visual svg { display: block; width: 100%; }
 .scene-base { fill: #f9faf5; }
 .scene-panel { fill: #edb594; }
 .scene-accent { fill: #dc774b; }
+.capability-visual--systems .scene-panel { fill: #b6c9b8; }
+.capability-visual--systems .scene-accent { fill: #d59567; }
 .capability-visual--mobile .scene-panel { fill: #d2e0e5; }
 .capability-visual--mobile .scene-accent { fill: #6ea8c5; }
 .capability-visual--motion .scene-panel { fill: #dfc6a8; }
@@ -645,7 +648,7 @@ a.brand-logo:hover > img,a.brand-logo:hover > .wbd-lockup { transform: translate
  .independent-section .project__info h3 { font-size: 18px; }
 }
 
-// Service overview: make the three main paths easy to compare and enter.
+// Service overview: make the main paths easy to compare and enter.
 .service-index { padding-block: clamp(54px,7vw,100px) 34px; }
 .service-index__intro { padding-bottom: clamp(44px,6vw,76px); }
 .service-index__intro h1 { max-width: 900px; }
@@ -673,7 +676,7 @@ a.brand-logo:hover > img,a.brand-logo:hover > .wbd-lockup { transform: translate
 .capability-list h3 a:hover .arrow { transform: translate(3px,-3px); }
 .contact-section h1 { font-size: clamp(40px,4.4vw,59px); }
 @media (max-width: 850px) {
- .service-index__item { grid-template-columns: 70px minmax(0,1fr) 138px 24px; gap: 16px; }
+ .service-index__item { grid-template-columns: 100px minmax(0,1fr) 138px 24px; gap: 16px; }
  .service-index__item .capability-visual { width: 138px; }
 }
 @media (max-width: 700px) {
