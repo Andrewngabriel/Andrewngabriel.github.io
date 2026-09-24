@@ -1,0 +1,49 @@
+---
+layout: default
+---
+{% assign project = site.data.projects | where: 'slug', page.project | first %}
+<article class="project-page shell">
+  <header class="project-intro">
+    <a class="text-link back-link" href="{{ '/#independent-work' | relative_url }}">{% include icons/arrow.html %} Back to independent work</a>
+    <p class="eyebrow">{{ project.category }} / {{ project.stack }}</p>
+    <h1>{{ project.name }}<span>{{ project.headline }}</span></h1>
+    <div class="project-lead"><p>{{ project.purpose }}</p><a class="button" href="{{ project.url }}" target="_blank" rel="noopener noreferrer">{{ project.link_label }} {% include icons/arrow.html %}<span class="sr-only"> (opens in a new tab)</span></a></div>
+  </header>
+  <section class="gallery visual--{{ project.color }}{% if project.category == 'Mobile application' %} gallery--mobile{% endif %}" aria-label="{{ project.name }} screenshots" data-gallery>
+    <div class="gallery__images">
+      {% for screen in project.screens %}
+      <figure id="screen-{{ forloop.index }}" data-gallery-panel>
+        <img src="{{ screen.src | relative_url }}" alt="{{ screen.alt }}" width="{{ screen.width }}" height="{{ screen.height }}" {% unless forloop.first %}loading="lazy"{% endunless %}>
+        <figcaption>{{ screen.label }}</figcaption>
+      </figure>
+      {% endfor %}
+    </div>
+    {% if project.screens.size > 1 %}
+    <div class="gallery__controls" aria-label="Choose a screenshot" hidden>
+      {% for screen in project.screens %}
+      <button type="button" aria-controls="screen-{{ forloop.index }}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}">{{ screen.label }}</button>
+      {% endfor %}
+    </div>
+    {% endif %}
+  </section>
+  <section class="project-details section-space" aria-labelledby="inside-title">
+    <div><p class="eyebrow">Inside the product</p><h2 id="inside-title">What it does.</h2><p class="project-details__stack">Built with {{ project.stack }}.</p></div>
+    <div>{% for feature in project.features %}<article><h3>{{ feature.title }}</h3><p>{{ feature.text }}</p></article>{% endfor %}</div>
+  </section>
+  <nav class="more-work" aria-label="More projects">
+    <p class="eyebrow">Keep exploring</p>
+    {% for other in site.data.projects %}{% unless other.slug == project.slug %}<a href="{{ '/work/' | append: other.slug | append: '/' | relative_url }}">{{ other.name }} {% include icons/arrow.html %}</a>{% endunless %}{% endfor %}
+  </nav>
+</article>
+{% include contact-section.html %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CreativeWork",
+  "name": {{ project.name | jsonify }},
+  "description": {{ project.description | jsonify }},
+  "url": {{ page.url | absolute_url | jsonify }},
+  "image": {{ project.image | absolute_url | jsonify }},
+  "creator": {"@id": {{ '/' | absolute_url | append: '#andrew' | jsonify }}}
+}
+</script>

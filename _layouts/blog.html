@@ -1,50 +1,11 @@
 ---
-layout: default
+layout: page
 ---
-
-<p>Coming soon...</p>
-
-{% if paginator.posts %}
-<section class="blog-posts">
-  <ul class="blog-posts__list">
-    {% for page in paginator.posts %}
-    <li class="blog-posts__list-item">
-      <article class="blog-posts__article">
-        <h2>
-          <a href="{{ site.baseurl }}{{ page.url }}">{{ page.title }}</a>
-        </h2>
-        {{ page.excerpt | truncatewords: 60 }}
-        <a href="{{ site.baseurl }}{{ page.url }}">
-          Read More {% include icons/_arrow_right.html %}
-        </a>
-      </article>
-    </li>
-    {% endfor %}
-  </ul>
-  {% include post-pagination.html %}
-</section>
+<p class="eyebrow">Writing</p>
+<h1>Notes from the work.</h1>
+{% if site.posts.size > 0 %}
+{% for post in site.posts %}<article class="prose-section"><h2><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h2><p>{{ post.excerpt | strip_html | truncatewords: 45 }}</p></article>{% endfor %}
 {% else %}
-<section class="blog-posts">
-  <ul class="blog-posts__list">
-    {% for page in site.posts %}
-    <li class="blog-posts__list-item">
-      <article class="blog-posts__article">
-        <h2 class="blog-posts__article-title">
-          <a href="{{ site.baseurl }}{{ page.url }}">{{ page.title }}</a>
-        </h2>
-        <span class="blog-posts__article-meta">
-          {{ page.date | date: "%B %d, %Y" }}
-        </span>
-        {{ page.excerpt | truncatewords: 60 }}
-        <a
-          class="blog-posts__article-read-more"
-          href="{{ site.baseurl }}{{ page.url }}"
-        >
-          Read More {% include icons/_arrow_right.html %}
-        </a>
-      </article>
-    </li>
-    {% endfor %}
-  </ul>
-</section>
+<p class="page-lead">There are no articles here yet. In the meantime, take a look at what I’ve been building.</p>
+<a class="button" href="{{ '/#work' | relative_url }}">Explore selected work {% include icons/arrow.html %}</a>
 {% endif %}

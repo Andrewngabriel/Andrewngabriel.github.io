@@ -1,344 +1,137 @@
 ---
 layout: default
-title: Home
+title: NYC Software Engineer | Web, Mobile & AI
+description: Andrew Gabriel is a New York City software engineer with 8+ years of experience across HBO Max, Red Antler, and independent products. Explore web, mobile, and AI work.
 ---
-
-<!-- Hero -->
-<section class="hero" data-animate>
-  <img src="assets/personal.jpg" alt="Andrew Gabriel" class="hero__avatar" />
-  <h1 class="hero__name">Andrew Gabriel</h1>
-  <p class="hero__bio">
-    Software Engineer at <a href="https://wbd.com" target="_blank" rel="noopener">Warner Bros. Discovery</a>,
-    building products for HBO Max and the broader WBD platform.
-    12+ years delivering end-to-end web and mobile solutions — from startups to global media.
-  </p>
-  <!-- <span class="hero__status">Open to freelance projects</span> -->
-</section>
-
-<!-- Brands marquee -->
-<div class="brands">
-  <p class="section-label brands__label">Brands I've worked with</p>
-  <div class="brands__viewport" aria-label="Companies I've worked with">
-    <div class="brands__track">
-      <!-- 4 copies ensures the track is always wider than the viewport for a true infinite feel -->
-      <img src="assets/logos/google-fiber.png"  alt="Google Fiber"                class="brands__logo brands__logo--png" />
-      <img src="assets/logos/novo-nordisk.svg"  alt="Novo Nordisk"                class="brands__logo" />
-      <img src="assets/logos/volkswagen.svg"    alt="Volkswagen Group of America" class="brands__logo" />
-      <!-- <img src="assets/logos/ea.svg"            alt="EA"                          class="brands__logo" /> -->
-
-      <img src="assets/logos/google-fiber.png"  alt="" aria-hidden="true" class="brands__logo brands__logo--png" />
-      <img src="assets/logos/novo-nordisk.svg"  alt="" aria-hidden="true" class="brands__logo" />
-      <img src="assets/logos/volkswagen.svg"    alt="" aria-hidden="true" class="brands__logo" />
-      <!-- <img src="assets/logos/ea.svg"            alt="" aria-hidden="true" class="brands__logo" /> -->
-
-      <img src="assets/logos/google-fiber.png"  alt="" aria-hidden="true" class="brands__logo brands__logo--png" />
-      <img src="assets/logos/novo-nordisk.svg"  alt="" aria-hidden="true" class="brands__logo" />
-      <img src="assets/logos/volkswagen.svg"    alt="" aria-hidden="true" class="brands__logo" />
-      <!-- <img src="assets/logos/ea.svg"            alt="" aria-hidden="true" class="brands__logo" /> -->
-
-      <img src="assets/logos/google-fiber.png"  alt="" aria-hidden="true" class="brands__logo brands__logo--png" />
-      <img src="assets/logos/novo-nordisk.svg"  alt="" aria-hidden="true" class="brands__logo" />
-      <img src="assets/logos/volkswagen.svg"    alt="" aria-hidden="true" class="brands__logo" />
-      <!-- <img src="assets/logos/ea.svg"            alt="" aria-hidden="true" class="brands__logo" /> -->
+<div class="shell">
+  <section class="hero" aria-labelledby="intro-title">
+    <div class="hero__intro">
+      <h1 id="intro-title">Software built<br> <em>with care.</em></h1>
+      <p class="hero__description">I’m Andrew, a New York City software engineer. Over the past 8+ years, I’ve worked on <strong>HBO Max</strong>, built brand experiences at <strong>Red Antler</strong>, and created products of my own. I work across web, mobile, AI, and the systems behind them.</p>
+      <div class="hero__actions">
+        <a class="button" href="#work">Explore my work {% include icons/arrow.html %}</a>
+        <a class="text-link" href="#about">A little about me {% include icons/arrow.html %}</a>
+      </div>
+    </div>
+    <aside class="hero__aside" aria-label="Introduction to Andrew">
+      <div class="hero__photo">
+      <img class="hero__portrait" src="{{ '/assets/andrew-gabriel.jpg' | relative_url }}" alt="Andrew Gabriel" width="480" height="640" fetchpriority="high">
+      </div>
+      <p class="hero__caption">A moment in Puerto Rico, 2026.</p>
+    </aside>
+  </section>
+  <div class="credibility" data-marquee>
+    <div class="credibility-caption"><p>Some of the brands<br> <strong>I’ve worked with.</strong></p><button class="marquee-toggle" type="button" aria-pressed="false" hidden>Pause slider</button></div>
+    <div class="brand-window" tabindex="0" role="region" aria-label="Brands I’ve worked with">
+      <div class="brand-track"><div class="brand-roster">
+    <span class="brand-logo brand-logo--wbd">{% include wbd-logo.html %}</span>
+    <span class="brand-logo brand-logo--antler"><img src="{{ '/assets/logos/red-antler.png' | relative_url }}" alt="Red Antler" width="140" height="70"><span aria-hidden="true">Red Antler</span></span>
+    <span class="brand-logo brand-logo--discovery"><img src="{{ '/assets/logos/discovery.svg' | relative_url }}" alt="Discovery" width="145" height="38"></span>
+    <span class="brand-logo brand-logo--vw"><img src="{{ '/assets/logos/volkswagen.svg' | relative_url }}" alt="Volkswagen" width="52" height="52"></span>
+    <span class="brand-logo brand-logo--novo"><img src="{{ '/assets/logos/novo-nordisk.svg' | relative_url }}" alt="Novo Nordisk" width="92" height="70"></span>
+    <span class="brand-logo brand-logo--fiber"><img src="{{ '/assets/logos/google-fiber.png' | relative_url }}" alt="Google Fiber" width="3000" height="2000"></span>
+      </div></div>
     </div>
   </div>
+
+  <section class="work-section section-space" id="work" aria-labelledby="work-title">
+    <div class="section-heading" data-reveal>
+      <div><p class="eyebrow">01 / Selected work</p><h2 id="work-title">Good work starts together.</h2></div>
+      <a class="text-link" href="#independent-work">Explore independent work {% include icons/arrow.html %}</a>
+    </div>
+    <div class="project-grid agency-grid">
+      {% for project in site.data.agency_projects %}
+      <article class="project{% if forloop.first %} project--featured{% endif %}" data-reveal>
+        <a class="project__visual agency-visual agency-visual--{{ project.visual_class }}" href="{{ '/work/' | append: project.slug | append: '/' | relative_url }}" aria-label="Explore {{ project.name }}">
+          {% include project-cover.html kind=project.visual_class %}
+          <span class="project__open" aria-hidden="true">{% include icons/arrow.html %}</span>
+        </a>
+        <div class="project__info">
+          <div><p class="project__category">{{ project.category }} · {{ project.agency }}</p><h3><a href="{{ '/work/' | append: project.slug | append: '/' | relative_url }}">{{ project.name }} {% include icons/arrow.html %}</a></h3></div>
+          <p>{{ project.summary }}</p>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+    <p class="image-credit agency-grid__credit">Cover artwork is original. Case studies include client imagery and agency credits.</p>
+  </section>
+
+  <section class="independent-section" id="independent-work" aria-labelledby="independent-title">
+    <div class="section-heading" data-reveal>
+      <div><p class="eyebrow">Independent products &amp; open source</p><h2 id="independent-title">A few ideas of my own.</h2></div>
+      <a class="text-link" href="#open-source">Explore open source {% include icons/arrow.html %}</a>
+    </div>
+    <div class="project-grid">
+      {% for project in site.data.projects %}
+      <article class="project{% if forloop.first %} project--featured{% endif %}" data-reveal>
+        <a class="project__visual visual--{{ project.color }}" href="{{ '/work/' | append: project.slug | append: '/' | relative_url }}" aria-label="Explore {{ project.name }}">
+          <span class="project__visual-label">{{ project.category }}</span>
+          {% if forloop.first %}
+          <div class="browser-frame">
+            <div class="browser-frame__bar" aria-hidden="true"><i></i><i></i><i></i><span>pachi.money</span></div>
+            <img src="{{ project.image | relative_url }}" alt="{{ project.image_alt }}" width="{{ project.image_width }}" height="{{ project.image_height }}" loading="lazy">
+          </div>
+          {% else %}
+          <div class="phone-pair">
+            {% for screen in project.screens %}
+            <img src="{{ screen.src | relative_url }}" alt="{{ screen.alt }}" width="{{ screen.width }}" height="{{ screen.height }}" loading="lazy">
+            {% endfor %}
+          </div>
+          {% endif %}
+          <span class="project__open" aria-hidden="true">{% include icons/arrow.html %}</span>
+        </a>
+        <div class="project__info">
+          <div><p class="project__category">{{ project.stack }}</p><h3><a href="{{ '/work/' | append: project.slug | append: '/' | relative_url }}">{{ project.name }} {% include icons/arrow.html %}</a></h3></div>
+          <p>{{ project.summary }}</p>
+        </div>
+      </article>
+      {% endfor %}
+      {% include open-source.html %}
+    </div>
+  </section>
+
+  <section class="capabilities section-space" aria-labelledby="capabilities-title">
+    <div class="section-heading" data-reveal>
+      <div><p class="eyebrow">02 / How I can help</p><h2 id="capabilities-title">The work I can take on.</h2></div>
+      <a class="text-link" href="{{ '/services/' | relative_url }}">Explore my services {% include icons/arrow.html %}</a>
+    </div>
+    <div class="capability-list">
+      <article data-reveal>
+        {% include capability-visual.html kind="web" %}
+        <h3><a href="{{ "/services/web-development/" | relative_url }}">Web applications {% include icons/arrow.html %}</a></h3><p>Brand websites and product interfaces, including the content and services behind them.</p><span class="capability-tools">Next.js · React · Contentful</span>
+      </article>
+      <article data-reveal>
+        {% include capability-visual.html kind="mobile" %}
+        <h3><a href="{{ "/services/mobile-app-development/" | relative_url }}">Mobile experiences {% include icons/arrow.html %}</a></h3><p>Useful, considered apps for iOS and Android, built with Flutter or React Native.</p><span class="capability-tools">Flutter · React Native</span>
+      </article>
+      <article data-reveal>
+        {% include capability-visual.html kind="motion" %}
+        <h3><a href="{{ "/services/web-development/" | relative_url }}">Motion &amp; interaction {% include icons/arrow.html %}</a></h3><p>Interactive 3D, campaign animation, and the small details that make an experience feel alive.</p><span class="capability-tools">Three.js · Animation · Creative development</span>
+      </article>
+      <article data-reveal>
+        {% include capability-visual.html kind="ai" %}
+        <h3><a href="{{ "/services/ai-development/" | relative_url }}">AI development {% include icons/arrow.html %}</a></h3><p>Agents, MCP servers, and integrations designed around a task your team actually needs done.</p><span class="capability-tools">Agents · MCP · AI integrations</span>
+      </article>
+    </div>
+  </section>
 </div>
 
-<!-- Selected Work -->
-<section data-animate>
-  <span class="section-label">Selected Work</span>
-
-  <ul class="work-list" data-animate-stagger>
-
-    <li class="work-item">
-      <div class="work-item__left">
-        <span class="work-item__name">HBO Max &amp; WBD Platform</span>
-        <span class="work-item__desc">
-          Leading high-profile engineering initiatives at Warner Bros. Discovery,
-          directly impacting HBO Max across web, mobile, and TV platforms.
-        </span>
-        <div class="work-item__tags">
-          <span class="work-item__tag">TypeScript</span>
-          <span class="work-item__tag">React</span>
-          <span class="work-item__tag">AWS</span>
-        </div>
-      </div>
-      <span class="work-item__year">2021 — Now</span>
-    </li>
-
-    <li class="work-item">
-      <div class="work-item__left">
-        <span class="work-item__name">Brand &amp; Product Work at Red Antler</span>
-        <span class="work-item__desc">
-          Built web experiences for consumer brands at one of NYC's top brand
-          and product design studios.
-        </span>
-        <div class="work-item__tags">
-          <span class="work-item__tag">React</span>
-          <span class="work-item__tag">Next.js</span>
-          <span class="work-item__tag">Web Engineering</span>
-        </div>
-      </div>
-      <span class="work-item__year">2019 — 2021</span>
-    </li>
-
-    <li class="work-item">
-      <div class="work-item__left">
-        <span class="work-item__name">Wiki FM Radio</span>
-        <span class="work-item__desc">
-          Founded and built an online radio station streaming tech and house music
-          to over 50K monthly listeners globally.
-        </span>
-        <div class="work-item__tags">
-          <span class="work-item__tag">Founder</span>
-          <span class="work-item__tag">50K+ listeners</span>
-        </div>
-      </div>
-      <span class="work-item__year">2014 — 2016</span>
-    </li>
-
-    <li class="work-item">
-      <div class="work-item__left">
-        <span class="work-item__name">
-          <a href="{{ site.github }}" target="_blank" rel="noopener">Freelance &amp; Open Source</a>
-        </span>
-        <span class="work-item__desc">
-          12+ years of custom software for agencies, startups, and established businesses.
-          Top Rated Seller on Fiverr with a 4.9&#9733; rating.
-        </span>
-        <div class="work-item__tags">
-          <span class="work-item__tag">Various stacks</span>
-          <span class="work-item__tag">Top Rated Seller</span>
-        </div>
-      </div>
-      <span class="work-item__year">2013 — Now</span>
-    </li>
-
-  </ul>
-</section>
-
-<!-- Personal Projects -->
-<section data-animate>
-  <span class="section-label">Personal Projects</span>
-
-  <div class="project-grid" data-animate-stagger>
-
-    <a href="https://pachi.money" target="_blank" rel="noopener" class="project-card project-card--web">
-      <div class="project-card__header">
-        <div class="project-card__icon project-card__icon--text">P</div>
-        <div class="project-card__meta">
-          <span class="project-card__name">Pachi Money</span>
-          <span class="project-card__sub">Dividend Investing Tools</span>
-        </div>
-        <span class="project-card__arrow">↗</span>
-      </div>
-      <p class="project-card__desc">
-        Smart investment tools for dividend investors — analyze portfolios,
-        predict income, and track live market data.
-      </p>
-      <div class="project-card__preview">
-        <img src="assets/projects/pachi-screenshot.png" alt="Pachi Money screenshot" class="project-card__preview-img" />
-      </div>
-      <div class="project-card__footer">
-        <div class="project-card__tags">
-          <span class="work-item__tag">Web App</span>
-          <span class="work-item__tag">Next.js</span>
-          <span class="work-item__tag">Finance</span>
-        </div>
-        <span class="project-card__year">Ongoing</span>
-      </div>
-    </a>
-
-    <a href="https://apps.apple.com/us/app/auto-journal-dashcam-app/id1672878369"
-       target="_blank" rel="noopener" class="project-card">
-      <div class="project-card__header">
-        <img src="assets/projects/auto-journal-icon.jpg" alt="Auto Journal icon" class="project-card__icon" />
-        <div class="project-card__meta">
-          <span class="project-card__name">Auto Journal</span>
-          <span class="project-card__sub">Dashcam &amp; Trip Logger</span>
-        </div>
-        <span class="project-card__arrow">↗</span>
-      </div>
-      <p class="project-card__desc">
-        Automatic trip logging and dashcam app for iOS. Records drives, journals routes,
-        and keeps a personal history of every trip — hands-free.
-      </p>
-      <div class="project-card__screens">
-        <img src="assets/projects/auto-journal-screen1.png" alt="Auto Journal screenshot 1" class="project-card__screen" />
-        <img src="assets/projects/auto-journal-screen2.png" alt="Auto Journal screenshot 2" class="project-card__screen" />
-      </div>
-      <div class="project-card__footer">
-        <div class="project-card__tags">
-          <span class="work-item__tag">iOS</span>
-          <span class="work-item__tag">Flutter</span>
-          <span class="work-item__tag">App Store</span>
-        </div>
-        <span class="project-card__year">2023</span>
-      </div>
-    </a>
-
-    <a href="https://apps.apple.com/gr/app/egy-fm-egyptian-radio/id1499210256"
-       target="_blank" rel="noopener" class="project-card">
-      <div class="project-card__header">
-        <img src="assets/projects/egyfm-icon.jpg" alt="Egy FM icon" class="project-card__icon" />
-        <div class="project-card__meta">
-          <span class="project-card__name">Egy FM</span>
-          <span class="project-card__sub">Egyptian Radio</span>
-        </div>
-        <span class="project-card__arrow">↗</span>
-      </div>
-      <p class="project-card__desc">
-        Stream live Egyptian FM radio stations from anywhere in the world.
-        Built for the diaspora community staying connected to home.
-      </p>
-      <div class="project-card__screens">
-        <img src="assets/projects/egyfm-screen1.png" alt="Egy FM screenshot 1" class="project-card__screen" />
-        <img src="assets/projects/egyfm-screen2.png" alt="Egy FM screenshot 2" class="project-card__screen" />
-      </div>
-      <div class="project-card__footer">
-        <div class="project-card__tags">
-          <span class="work-item__tag">iOS</span>
-          <span class="work-item__tag">Android</span>
-          <span class="work-item__tag">Flutter</span>
-          <span class="work-item__tag">App Store</span>
-        </div>
-        <span class="project-card__year">2020</span>
-      </div>
-    </a>
-
-  </div>
-</section>
-
-<!-- Experience -->
-<section data-animate>
-  <span class="section-label">Experience</span>
-
-  <ul class="experience-list" data-animate-stagger>
-
-    <li class="experience-item">
-      <div class="experience-item__logo">
-        <img src="assets/logos/wbd.svg" alt="Warner Bros. Discovery" />
-      </div>
-      <div class="experience-item__body">
-        <span class="experience-item__role">Software Engineer</span>
-        <span class="experience-item__period">2021 — Present</span>
-        <span class="experience-item__company">Warner Bros. Discovery</span>
-        <span class="experience-item__desc">
-          Leading initiatives across HBO Max and the WBD platform — web, mobile, and TV.
-          End-to-end ownership from architecture to deployment.
-        </span>
-      </div>
-    </li>
-
-    <li class="experience-item">
-      <div class="experience-item__logo experience-item__logo--png">
-        <img src="assets/logos/red-antler.png" alt="Red Antler" />
-      </div>
-      <div class="experience-item__body">
-        <span class="experience-item__role">Web Engineer</span>
-        <span class="experience-item__period">2019 — 2021</span>
-        <span class="experience-item__company">Red Antler</span>
-        <span class="experience-item__desc">
-          Built product and marketing experiences for consumer brands at NYC's leading
-          brand and product design studio.
-        </span>
-      </div>
-    </li>
-
-    <li class="experience-item">
-      <div class="experience-item__logo experience-item__logo--dark">
-        <img src="assets/logos/discovery.svg" alt="Discovery Inc" />
-      </div>
-      <div class="experience-item__body">
-        <span class="experience-item__role">Software Engineer</span>
-        <span class="experience-item__period">Jan — Aug 2019</span>
-        <span class="experience-item__company">Discovery Inc</span>
-        <span class="experience-item__desc">
-          Automation testing across Web, Mobile, and TV platforms. Built a Go-based
-          API testing proof-of-concept and set up an in-house Selenium grid for FireTV.
-          Tools: Appium, Selenium, Cucumber, Browserstack, Jenkins.
-        </span>
-      </div>
-    </li>
-
-    <li class="experience-item">
-      <div class="experience-item__logo experience-item__logo--dark">
-        <img src="assets/logos/fiverr.svg" alt="Fiverr" />
-      </div>
-      <div class="experience-item__body">
-        <span class="experience-item__role">Front-End Developer</span>
-        <span class="experience-item__period">2014 — 2018</span>
-        <span class="experience-item__company">Fiverr</span>
-        <span class="experience-item__desc">
-          Delivered web solutions for startups and enterprises. Earned Top Rated Seller
-          status with a 4.9&#9733; rating and was featured in Fiverr's marketing campaigns.
-          Organized community events at the Manhattan office.
-        </span>
-      </div>
-    </li>
-
-    <li class="experience-item">
-      <div class="experience-item__logo experience-item__logo--mono" style="--mono-bg: #1a1a2e; --mono-color: #fff;">WF</div>
-      <div class="experience-item__body">
-        <span class="experience-item__role">Founder</span>
-        <span class="experience-item__period">2014 — 2016</span>
-        <span class="experience-item__company">Wiki FM Radio</span>
-        <span class="experience-item__desc">
-          Built and operated an online radio station reaching 50K+ monthly listeners worldwide.
-        </span>
-      </div>
-    </li>
-
-    <li class="experience-item">
-      <div class="experience-item__logo experience-item__logo--mono" style="--mono-bg: #e8e8e4; --mono-color: #444;">SE</div>
-      <div class="experience-item__body">
-        <span class="experience-item__role">Software Engineer</span>
-        <span class="experience-item__period">2013 — Present</span>
-        <span class="experience-item__company">Self Employed</span>
-        <span class="experience-item__desc">
-          Custom software for businesses, agencies, and startups across a wide range of
-          stacks — concept to production.
-        </span>
-      </div>
-    </li>
-
-  </ul>
-</section>
-
-<!-- Stack -->
-<section data-animate>
-  <span class="section-label">Stack</span>
-
-  <div class="stack-grid" data-animate-stagger>
-    <div class="stack-row">
-      <span class="stack-row__label">Frontend</span>
-      <span class="stack-row__items">TypeScript, React, Vue.js, Next.js, HTML5, CSS3, JavaScript (ES6+)</span>
+<section class="about-section" id="about" aria-labelledby="about-title">
+  <div class="shell about-grid">
+    <div class="about-photo" data-reveal>
+      <img src="{{ '/assets/andrew-gabriel.jpg' | relative_url }}" alt="Andrew Gabriel wearing sunglasses against an orange background" width="480" height="640" loading="lazy">
+      <p>Andrew Gabriel / Software engineer</p>
     </div>
-    <div class="stack-row">
-      <span class="stack-row__label">Mobile</span>
-      <span class="stack-row__items">Flutter, React Native — Android &amp; iOS</span>
-    </div>
-    <div class="stack-row">
-      <span class="stack-row__label">Backend &amp; Data</span>
-      <span class="stack-row__items">Node.js, Go, PostgreSQL, SQL, REST APIs</span>
-    </div>
-    <div class="stack-row">
-      <span class="stack-row__label">Cloud &amp; Tooling</span>
-      <span class="stack-row__items">AWS, Jenkins, Selenium, Appium, Browserstack</span>
-    </div>
-    <div class="stack-row">
-      <span class="stack-row__label">Platforms</span>
-      <span class="stack-row__items">Shopify, WordPress, Squarespace, Prismic, Hubspot</span>
+    <div class="about-copy" data-reveal>
+      <p class="eyebrow">03 / The person behind the work</p>
+      <h2 id="about-title">Hi, I’m Andrew.</h2>
+      <p>For 8+ years, I’ve worked across streaming products, agency experiences, and software I built myself. That includes HBO Max at Warner Bros. Discovery, frontend development at Red Antler, and work for brands such as Google Fiber, Volkswagen, Novo Nordisk, and EA Sports.</p>
+      <p>I like making complex work feel manageable: setting clear priorities, collaborating closely, and owning the details through launch. I bring the discipline of a large product team and the resourcefulness of an independent builder to each project.</p>
+      <p class="about-personal">Outside software, I founded Wiki FM Radio, an online station for tech and house music.</p>
+      <a class="text-link" href="{{ site.linkedin }}" target="_blank" rel="noopener noreferrer">Connect on LinkedIn {% include icons/arrow.html %}<span class="sr-only"> (opens in a new tab)</span></a>
     </div>
   </div>
+  {% include experience.html %}
 </section>
 
-<!-- Contact -->
-<section id="contact" data-animate>
-  <span class="section-label">Get in Touch</span>
-  <p class="contact-text">
-    Available for select freelance projects. If you're building something and need
-    an engineer, reach out at
-    <a href="mailto:andrew@andrewtechful.com">andrew@andrewtechful.com</a>
-  </p>
-</section>
+{% include contact-section.html %}

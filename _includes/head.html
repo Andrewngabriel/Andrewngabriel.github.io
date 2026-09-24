@@ -1,5 +1,43 @@
+{% assign meta_title = page.seo_title | default: page.title | append: ' | ' | append: site.title %}
+{% assign meta_description = page.description | default: site.description | strip_newlines | strip %}
+{% assign canonical_url = page.url | replace: 'index.html', '' | absolute_url %}
+{% assign share_image = page.image | default: '/assets/andrew-gabriel.jpg' | absolute_url %}
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<link rel="stylesheet" href="{{ '/assets/styles.css' | relative_url }}" />
-<title>{{ page.title }} | {{ site.title }}</title>
-<link rel="shortcut icon" href="{{ '/assets/favicon.ico' | relative_url }}" type="image/x-icon">
+<meta name="theme-color" content="#fcf7f0" />
+<title>{{ meta_title | escape }}</title>
+<meta name="description" content="{{ meta_description | escape }}" />
+<link rel="canonical" href="{{ canonical_url }}" />
+{% if page.noindex %}<meta name="robots" content="noindex, follow" />{% endif %}
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="{{ site.title | escape }}" />
+<meta property="og:title" content="{{ meta_title | escape }}" />
+<meta property="og:description" content="{{ meta_description | escape }}" />
+<meta property="og:url" content="{{ canonical_url }}" />
+<meta property="og:image" content="{{ share_image }}" />
+<meta property="og:image:alt" content="{{ page.image_alt | default: site.title | escape }}" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="{{ meta_title | escape }}" />
+<meta name="twitter:description" content="{{ meta_description | escape }}" />
+<meta name="twitter:image" content="{{ share_image }}" />
+<meta name="twitter:image:alt" content="{{ page.image_alt | default: site.title | escape }}" />
+<link rel="preload" href="{{ '/assets/fonts/HindVadodara-Regular.ttf' | relative_url }}" as="font" type="font/ttf" crossorigin />
+<link rel="stylesheet" href="{{ '/assets/styles.css' | relative_url }}?v={{ site.time | date: '%s' }}" />
+<link rel="icon" href="{{ '/assets/favicon.ico' | relative_url }}" />
+<link rel="icon" type="image/svg+xml" href="{{ '/assets/favicon.svg' | relative_url }}" />
+<link rel="apple-touch-icon" sizes="180x180" href="{{ '/assets/apple-touch-icon.png' | relative_url }}" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "@id": {{ '/' | absolute_url | append: '#andrew' | jsonify }},
+  "name": {{ site.title | jsonify }},
+  "url": {{ '/' | absolute_url | jsonify }},
+  "image": {{ '/assets/andrew-gabriel.jpg' | absolute_url | jsonify }},
+  "jobTitle": "Software Engineer",
+  "homeLocation": {"@type": "City", "name": "New York City"},
+  "description": {{ site.description | strip | jsonify }},
+  "knowsAbout": ["Web application development", "Mobile application development", "Next.js", "Flutter", "React Native", "AI agents", "Model Context Protocol", "AI integrations"],
+  "sameAs": [{{ site.linkedin | jsonify }}, {{ site.github | jsonify }}]
+}
+</script>

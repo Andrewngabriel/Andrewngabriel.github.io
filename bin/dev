@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+set -e
+cd "$(dirname "$0")/.."
+
+# Use this project's Ruby without changing the global shell configuration.
+ruby_version="$(cat .ruby-version)"
+if [[ -f "$HOME/.rvm/scripts/rvm" ]]; then
+  source "$HOME/.rvm/scripts/rvm"
+  rvm use "$ruby_version" >/dev/null
+fi
+
+if [[ "$(ruby -e 'print RUBY_VERSION')" != "$ruby_version" ]]; then
+  echo "Activate Ruby $ruby_version with your Ruby version manager first." >&2
+  exit 1
+fi
+
+bundle check
+exec bundle exec jekyll serve --host 127.0.0.1 --livereload "$@"

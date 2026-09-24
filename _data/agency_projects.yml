@@ -1,0 +1,83 @@
+- slug: exo
+  name: Exo
+  agency: OddCommon
+  category: Frontend · Three.js · Contentful
+  headline: A product story with another dimension.
+  summary: Frontend, interactive 3D, and Contentful integration for Exo’s website with Brooklyn agency OddCommon.
+  context: Exo develops handheld ultrasound technology and supporting software. I helped build its website with Brooklyn agency OddCommon.
+  contribution: I implemented frontend features, worked with 3D assets in Three.js, and integrated content through Contentful.
+  scope:
+    - Frontend implementation
+    - Three.js development with 3D assets
+    - Contentful CMS integration
+  image: /assets/projects/exo.webp
+  image_alt: Exo handheld ultrasound probe resting on a phone displaying its application
+  image_width: 843
+  image_height: 436
+  visual_class: exo
+  source_url: https://www.exo.inc/
+  source_name: Exo
+  credit: Product imagery from Exo’s current website
+  link_label: Visit Exo
+- slug: google-fiber
+  name: Google Fiber
+  agency: Red Antler
+  category: Campaign animation engineering
+  headline: The engineering behind the motion.
+  summary: Helped build the animation engine behind Google Fiber campaign ads, including placements on The New York Times.
+  context: Red Antler created a brand platform and campaign for Google Fiber, with motion playing a central role in its digital ads.
+  contribution: As part of the Red Antler team, I contributed to the animation engine used in Google Fiber campaign ads on publisher sites, including The New York Times.
+  scope:
+    - Animation engine development
+    - Digital campaign advertising
+  image: /assets/projects/google-fiber.webp
+  image_alt: Google Fiber campaign billboard with blue typography, photographed against greenery
+  image_width: 1920
+  image_height: 1131
+  visual_class: fiber
+  source_url: https://www.redantler.com/work/google-fiber
+  source_name: Red Antler
+  credit: Google Fiber campaign artwork by Red Antler
+  link_label: View Red Antler’s case study
+- slug: archer
+  name: Archer
+  agency: Red Antler
+  category: Frontend implementation
+  headline: Bringing a new way to fly to the web.
+  summary: Frontend implementation for Archer’s digital experience with the team at Red Antler.
+  context: Archer is developing electric aircraft for urban air travel. Red Antler brought its brand to life across identity, messaging, and digital experience.
+  contribution: I implemented frontend work for Archer’s digital experience as part of the Red Antler team.
+  scope:
+    - Frontend implementation
+    - Collaboration within the Red Antler team
+  image: /assets/projects/archer.webp
+  image_alt: Archer campaign image showing a passenger beside an aircraft
+  image_width: 1920
+  image_height: 1131
+  visual_class: archer
+  source_url: https://www.redantler.com/work/archer
+  source_name: Red Antler
+  credit: Archer brand imagery by Red Antler
+  link_label: View Red Antler’s case study
+- slug: jot
+  name: Jot
+  agency: Red Antler
+  category: Shopify development and scroll animation
+  headline: Coffee in motion.
+  summary: Helped build the first version of Jot's Shopify site, including a scroll-driven coffee pour on the homepage.
+  context: Jot makes concentrated coffee. At Red Antler, I worked on the first version of its Shopify website, where the homepage used motion to bring the product story to life.
+  contribution: I helped develop Jot's first Shopify site, including scroll-driven animations that showed coffee pouring into a cup as visitors moved down the homepage.
+  scope:
+    - Shopify website development
+    - Scroll-driven homepage animation
+    - Frontend implementation
+  image: /assets/projects/jot.webp
+  image_alt: Jot concentrated coffee bottle surrounded by cups in Red Antler campaign imagery
+  image_width: 1920
+  image_height: 1132
+  visual_class: jot
+  source_url: https://www.redantler.com/work/jot
+  source_name: Red Antler
+  credit: Jot campaign imagery by Red Antler
+  link_label: View Red Antler’s case study
+  live_url: https://jot.co/

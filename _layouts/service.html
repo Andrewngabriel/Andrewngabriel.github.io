@@ -1,0 +1,22 @@
+---
+layout: default
+---
+<article class="service-page shell">
+  <a class="text-link back-link" href="{{ '/services/' | relative_url }}">{% include icons/arrow.html %} All services</a>
+  <header class="service-hero">
+    <div><p class="eyebrow">{{ page.kicker }}</p><h1>{{ page.heading }}</h1><p class="page-lead">{{ page.intro }}</p><a class="button" href="#contact">{{ page.cta }} {% include icons/arrow.html %}</a></div>
+    {% include capability-visual.html kind=page.kind %}
+  </header>
+  <section class="service-scope" aria-labelledby="scope-title"><h2 id="scope-title">{{ page.scope_heading }}</h2><div class="service-columns">{% for item in page.offerings %}<div><h3>{{ item.title }}</h3><p>{{ item.text }}</p></div>{% endfor %}</div></section>
+  <div class="service-copy">{{ content }}</div>
+  {% if page.projects %}
+  <section class="service-proof" aria-labelledby="proof-title"><p class="eyebrow">Relevant work</p><h2 id="proof-title">{{ page.proof_heading }}</h2><div class="service-projects">
+    {% assign all_projects = site.data.agency_projects | concat: site.data.projects %}
+    {% for slug in page.projects %}{% assign project = all_projects | where: 'slug', slug | first %}
+    <article><a href="{{ '/work/' | append: project.slug | append: '/' | relative_url }}"><div class="service-project-image service-project-image--{{ page.kind }}"><img src="{{ project.image | relative_url }}" alt="{{ project.image_alt }}" width="{{ project.image_width }}" height="{{ project.image_height }}" loading="lazy"></div><h3>{{ project.name }} {% include icons/arrow.html %}</h3></a><p>{{ project.summary }}</p>{% if project.credit %}<small>{{ project.credit }}</small>{% endif %}</article>
+    {% endfor %}
+  </div></section>
+  {% endif %}
+  <nav class="service-related" aria-label="Other development services"><p class="eyebrow">Explore another service</p>{% assign offerings = site.pages | where: 'layout', 'service' | sort: 'order' %}{% for offering in offerings %}{% unless offering.url == page.url %}<a class="text-link" href="{{ offering.url | relative_url }}">{{ offering.short_title }} {% include icons/arrow.html %}</a>{% endunless %}{% endfor %}</nav>
+</article>
+{% include contact-section.html %}

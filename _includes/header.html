@@ -1,30 +1,18 @@
-<header>
-  <nav>
-    <a href="/" class="nav__logo">Andrew Gabriel</a>
-
-    <div class="nav__right">
-      <ul class="nav__menu">
-        <li><a class="nav__menu-link" href="/blog">Writing</a></li>
-        <li><a class="nav__menu-link" href="#contact">Contact</a></li>
-      </ul>
-
-      <ul class="nav__social">
-        <li>
-          <a href="{{ site.github }}" class="nav__social-link" aria-label="GitHub" target="_blank" rel="noopener">
-            {% include icons/_github.html %}
-          </a>
-        </li>
-        <li>
-          <a href="{{ site.twitter }}" class="nav__social-link" aria-label="Twitter" target="_blank" rel="noopener">
-            {% include icons/_twitter.html %}
-          </a>
-        </li>
-        <li>
-          <a href="{{ site.linkedin }}" class="nav__social-link" aria-label="LinkedIn" target="_blank" rel="noopener">
-            {% include icons/_linkedin.html %}
-          </a>
-        </li>
-      </ul>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <nav class="site-nav shell" aria-label="Main navigation">
+    <a href="{{ '/' | relative_url }}" class="wordmark" aria-label="Andrew Gabriel home"><img src="{{ '/assets/signature-black.png' | relative_url }}" alt="Andrew Gabriel" width="250" height="80"></a>
+    <div class="nav-menu" data-section-nav>
+      <span class="nav-indicator" aria-hidden="true"></span>
+      <a data-section="work" href="{{ '/#work' | relative_url }}" {% if page.project %}aria-current="location"{% endif %}><span>Work</span></a>
+      <a data-section="about" href="{{ '/#about' | relative_url }}"><span>About</span></a>
+      <a data-section="open-source" href="{{ '/#open-source' | relative_url }}"><span>Open source</span></a>
     </div>
+    <div class="nav-socials" aria-label="Social profiles">
+      <a href="{{ site.linkedin }}" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (opens in a new tab)" title="LinkedIn"><span class="social-icon" aria-hidden="true">{% include icons/_linkedin.html %}</span></a>
+      <a href="{{ site.github }}" target="_blank" rel="noopener noreferrer" aria-label="GitHub (opens in a new tab)" title="GitHub"><span class="social-icon social-icon--github" aria-hidden="true">{% include icons/_github.html %}</span></a>
+      <a href="{{ site.twitter }}" target="_blank" rel="noopener noreferrer" aria-label="X (opens in a new tab)" title="X"><span class="social-icon" aria-hidden="true">{% include icons/x.html %}</span></a>
+    </div>
+    <a class="nav-contact" {% if page.url == "/contact/" %}aria-current="page"{% endif %} href="{{ '/#contact' | relative_url }}">Contact {% include icons/arrow.html %}</a>
   </nav>
 </header>

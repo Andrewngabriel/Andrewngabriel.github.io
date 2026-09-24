@@ -1,0 +1,78 @@
+// Original portfolio cover compositions. Motion responds to hover and focus only.
+.cover { position: absolute; inset: 0; overflow: hidden; padding: 28px; }
+.cover__eyebrow { position: relative; z-index: 2; display: block; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; }
+.cover__title { position: relative; z-index: 2; display: block; font: 400 clamp(40px,4.7vw,66px)/1 Georgia,serif; letter-spacing: -.045em; margin-top: 30px; }
+.cover__title i { font-weight: 400; }
+.cover__foot { position: absolute; z-index: 2; bottom: 30px; left: 28px; right: 82px; font-size: 12px; line-height: 1.5; }
+.cover__foot span { display: block; opacity: .75; }
+.cover--archer { background: #21392f; color: #eef2e7; padding: 38px; }
+.cover--archer::before { content: ''; position: absolute; width: 500px; height: 500px; right: -5%; top: -60%; border-radius: 50%; background: #b7c69f; opacity: .12; }
+.cover--archer .cover__title { font-size: clamp(54px,7vw,96px); margin-top: 44px; }
+.cover--archer .cover__foot { left: 38px; bottom: 34px; }
+.flight-art { position: absolute; width: 72%; height: 115%; right: -5%; bottom: -17%; color: #9aac92; }
+.flight-contours { opacity: .42; }
+.flight-plane { filter: drop-shadow(0 18px 10px rgba(0,0,0,.2)); }
+.flight-art { transition: transform 900ms var(--ease); }
+.cover--fiber { color: #17357c; background: #dae6fc; }
+.fiber-type { position: relative; z-index: 2; margin-top: 26px; font-size: clamp(42px,5.4vw,76px); line-height: .95; letter-spacing: -.055em; font-weight: 600; }
+.fiber-type > span { display: block; }
+.fiber-type__motion { font-style: italic; transform: translateX(24px); transition: transform 700ms var(--ease); }
+.fiber-period { color: #c74428; }
+.fiber-ribbons { position: absolute; right: -20%; top: 28%; width: 70%; height: 65%; transform: rotate(-28deg); display: flex; gap: 13px; }
+.fiber-ribbons i { width: 22%; height: 120%; border-radius: 100px; background: #4381e8; }
+.fiber-ribbons i:nth-child(2) { background: #ea6c47; transform: translateY(26px); }
+.fiber-ribbons i:nth-child(3) { background: #e9b943; transform: translateY(52px); }
+.fiber-ribbons i:nth-child(4) { background: #487b55; transform: translateY(78px); }
+.cover--exo { background: #dcded7; color: #273f36; }
+.cover--exo .cover__title { position: relative; z-index: 2; font-size: clamp(38px,4.4vw,58px); }
+.exo-object { position: absolute; width: 50%; height: 90%; right: -12%; bottom: -8%; transform: rotate(-28deg); transition: transform 900ms var(--ease); }
+.exo-object span { position: absolute; width: 100%; height: 42%; border: 12px solid #f3f4e8; border-radius: 50%; transform: rotateX(45deg); box-shadow: 0 12px 0 #a8b7a2, 4px 22px 22px rgba(34,65,40,.14); }
+.exo-object span:nth-child(1) { top: 45%; }
+.exo-object span:nth-child(2) { top: 36%; }
+.exo-object span:nth-child(3) { top: 27%; }
+.exo-object span:nth-child(4) { top: 18%; }
+.exo-object span:nth-child(5) { top: 9%; }
+.exo-object span:nth-child(6) { top: 0; border-color: #526b44; box-shadow: 0 12px 0 #31482e, 4px 22px 22px rgba(34,65,40,.14); }
+.cover--jot { background: #f6d5b8; color: #4b2b22; }
+.cover--jot::before { content: ''; position: absolute; inset: auto -8% -55% 20%; aspect-ratio: 1; border-radius: 50%; background: #edaa7f; }
+.cover--jot .cover__title { font-size: clamp(36px,4vw,56px); margin-top: 18px; }
+.jot-art { position: absolute; width: 67%; height: 100%; right: -4%; bottom: -14%; filter: drop-shadow(0 16px 14px rgba(89,47,29,.14)); transition: transform 700ms var(--ease); }
+.jot-art__pour { stroke-dasharray: 300; stroke-dashoffset: 0; transition: stroke-dashoffset 900ms var(--ease); }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .agency-visual:hover .flight-art,.agency-visual:focus-visible .flight-art { transform: translate(12px,-10px); }
+  .agency-visual:hover .fiber-type__motion,.agency-visual:focus-visible .fiber-type__motion { transform: translateX(45px); }
+  .agency-visual:hover .exo-object,.agency-visual:focus-visible .exo-object { transform: rotate(-18deg) translateY(-8px); }
+  .agency-visual:hover .jot-art,.agency-visual:focus-visible .jot-art { transform: translateY(8px); }
+  .agency-visual:hover .jot-art__pour,.agency-visual:focus-visible .jot-art__pour { stroke-dashoffset: 25; }
+}
+@media (max-width: 1000px) {
+  .cover { padding: 23px; }
+  .cover__eyebrow { font-size: 10px; letter-spacing: .05em; }
+  .cover__foot { left: 23px; bottom: 24px; font-size: 11px; }
+  .cover--archer .cover__title { margin-top: 32px; }
+  .cover--archer .cover__foot { left: 23px; bottom: 24px; }
+  .exo-object { right: -12%; width: 60%; }
+}
+@media (max-width: 700px) {
+  .cover { padding: 22px; }
+  .cover__title { margin-top: 23px; }
+  .cover--archer .cover__title { font-size: clamp(45px,9vw,65px); margin-top: 28px; }
+  .cover--archer .cover__foot { left: 22px; bottom: 23px; }
+  .flight-art { width: 85%; height: 105%; right: -21%; bottom: -18%; }
+  .fiber-type { font-size: 60px; margin-top: 23px; }
+  .cover--exo .cover__title { font-size: 44px; }
+  .exo-object { width: 45%; right: -14%; bottom: -15%; }
+  .cover__foot { left: 22px; bottom: 22px; right: 70px; }
+}
+.cover-brand { position: relative; z-index: 2; display: block; width: 135px; height: 40px; }
+.cover-brand img { display: block; width: 100%; height: 100%; object-fit: contain; object-position: left center; }
+.cover-brand--archer img { filter: brightness(0) invert(1); }
+.cover-brand--exo { width: 105px; }
+.cover-brand--fiber { width: 160px; overflow: hidden; }
+.cover-brand--fiber img { position: absolute; width: 200px; height: auto; max-width: none; top: 50%; left: -20px; transform: translateY(-50%); }
+.cover-brand--jot { width: 90px; height: 48px; }
+.cover-brand--jot img { width: 90px; height: 48px; object-fit: contain; }
+.agency-grid .project--featured .cover--exo .cover__title { font-size: clamp(54px,7vw,96px); }
+.agency-grid .project--featured .exo-object { width: 40%; right: 4%; bottom: -25%; }
+.agency-grid .project:not(.project--featured) .cover--archer .cover__title { font-size: clamp(42px,4.5vw,60px); margin-top: 24px; }
+@media (max-width:700px) { .agency-grid .project--featured .cover--exo .cover__title { font-size: 46px; } .agency-grid .project--featured .exo-object { width: 52%; right: -18%; bottom: -22%; } }

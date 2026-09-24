@@ -1,0 +1,34 @@
+<section class="contact-section shell section-space" id="contact" aria-labelledby="contact-title">
+  <div class="contact-copy" data-reveal>
+    <p class="eyebrow">{% if page.url == '/' %}04 / {% endif %}Let’s talk</p>
+    {% if page.url == '/contact/' %}<h1 id="contact-title">Something in mind?<br> <em>I’d love to hear it.</em></h1>{% else %}<h2 id="contact-title">Something in mind?<br> <em>I’d love to hear it.</em></h2>{% endif %}
+    <p class="contact-intro">Tell me about a project, an opportunity, or just say hello. A few lines are enough to start.</p>
+    <div class="opportunities">
+      <div>{% include icons/symbol.html kind="globe" %}<p><strong>Have a project?</strong>Available for remote freelance work.</p></div>
+      <div>{% include icons/symbol.html kind="briefcase" %}<p><strong>Growing your team?</strong>Open to full-time roles: remote, hybrid, or on-site.</p></div>
+    </div>
+    <p class="contact-location">Based in New York City. I collaborate remotely with teams worldwide.</p>
+  </div>
+  <form class="contact-form" action="https://formsubmit.co/{{ site.email }}" method="POST" data-contact-form>
+    <input type="hidden" name="_subject" value="New message - Andrew Gabriel portfolio">
+    <input type="hidden" name="_template" value="table">
+    <input type="hidden" name="_next" value="{{ '/thanks/' | absolute_url }}">
+    <input type="text" name="_honey" class="form-honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <div class="form-row">
+      <label>Name<input type="text" name="name" autocomplete="name" required maxlength="120" placeholder="Marty McFly"></label>
+      <label>Email<input type="email" name="email" autocomplete="email" required maxlength="254" placeholder="marty@outatime.example"></label>
+    </div>
+    <label>Let’s talk about…
+      <select name="inquiry" required>
+        <option value="" disabled selected>Choose a topic</option>
+        <option value="Freelance project">Building something together</option>
+        <option value="Full-time opportunity">Joining your team</option>
+        <option value="Other inquiry">Just saying hello</option>
+      </select>
+    </label>
+    <label>What do you have in mind?<textarea name="message" rows="4" required maxlength="5000" placeholder="What are we building? A time machine is a big ask, but I am listening."></textarea></label>
+    <button class="button form-send" type="submit"><span>Send message</span>{% include icons/symbol.html kind="send" %}</button>
+    <p class="form-status" role="status" hidden>Continue on the next page to send your message.</p>
+    <p class="form-note">Prefer email? Write to <a href="mailto:{{ site.email }}">{{ site.email }}</a>.</p>
+  </form>
+</section>

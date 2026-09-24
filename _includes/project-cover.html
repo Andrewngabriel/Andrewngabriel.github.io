@@ -1,0 +1,43 @@
+{% comment %}Original editorial artwork, not a reproduction of the delivered client interface.{% endcomment %}
+<div class="cover cover--{{ include.kind }}" aria-hidden="true">
+  {% case include.kind %}
+  {% when 'archer' %}
+  <span class="cover-brand cover-brand--archer"><img src="{{ '/assets/logos/archer.svg' | relative_url }}" alt="" loading="lazy"></span>
+  <span class="cover__title">A new<br><i>perspective.</i></span>
+  <svg class="flight-art" viewBox="0 0 800 600" fill="none">
+    <g class="flight-contours" stroke="currentColor" stroke-width="1">
+      <ellipse cx="500" cy="350" rx="310" ry="160" transform="rotate(-28 500 350)"/>
+      <ellipse cx="500" cy="350" rx="270" ry="132" transform="rotate(-28 500 350)"/>
+      <ellipse cx="500" cy="350" rx="230" ry="104" transform="rotate(-28 500 350)"/>
+      <ellipse cx="500" cy="350" rx="190" ry="76" transform="rotate(-28 500 350)"/>
+    </g>
+    <path class="flight-route" d="M100 590C-10 310 240 250 400 330S780 220 650 60" stroke="#e2edbe" stroke-width="2" stroke-dasharray="5 8"/>
+    <g class="flight-plane" transform="translate(514 280) rotate(-31)">
+      <path d="M0-60C8-60 9-26 9-13L77 11V23L9 11L7 40L24 50V57L0 52L-24 57V50L-7 40L-9 11L-77 23V11L-9-13C-9-26-8-60 0-60Z" fill="#eef2e7"/>
+      <path d="M0-52V49" stroke="#aab8a7"/>
+    </g>
+  </svg>
+  <span class="cover__foot">Frontend development <span>With Red Antler</span></span>
+  {% when 'fiber' %}
+  <span class="cover-brand cover-brand--fiber"><img src="{{ '/assets/logos/google-fiber.png' | relative_url }}" alt="" loading="lazy"></span>
+  <div class="fiber-type"><span>Built to</span><span class="fiber-type__motion">move<span class="fiber-period">.</span></span></div>
+  <div class="fiber-ribbons"><i></i><i></i><i></i><i></i></div>
+  <span class="cover__foot">The engineering behind the motion</span>
+  {% when 'exo' %}
+  <span class="cover-brand cover-brand--exo"><img src="{{ '/assets/logos/exo.svg' | relative_url }}" alt="" loading="lazy"></span>
+  <span class="cover__title">Another<br><i>dimension.</i></span>
+  <div class="exo-object"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+  <span class="cover__foot">Frontend / Three.js / Contentful</span>
+  {% when 'jot' %}
+  <span class="cover-brand cover-brand--jot"><img src="{{ '/assets/logos/jot.png' | relative_url }}" alt="" loading="lazy" width="510" height="244"></span>
+  <span class="cover__title">Coffee,<br><i>in motion.</i></span>
+  <svg class="jot-art" viewBox="0 0 420 400" fill="none" focusable="false" aria-hidden="true">
+    <path class="jot-art__pour" d="M302-12C283 45 318 73 294 132C271 190 315 219 279 263" stroke="#6b351f" stroke-width="18" stroke-linecap="round"/>
+    <path class="jot-art__handle" d="M330 273C394 258 389 342 325 335" stroke="#fff4e5" stroke-width="22"/>
+    <path class="jot-art__cup" d="M113 260H339L324 349C320 372 303 384 281 384H169C147 384 131 372 127 349L113 260Z" fill="#fff4e5"/>
+    <ellipse cx="226" cy="260" rx="114" ry="26" fill="#fff4e5"/>
+    <ellipse cx="226" cy="260" rx="93" ry="15" fill="#6b351f"/>
+  </svg>
+  <span class="cover__foot">The first Shopify site <span>With Red Antler</span></span>
+  {% endcase %}
+</div>

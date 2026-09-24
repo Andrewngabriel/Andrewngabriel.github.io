@@ -1,0 +1,43 @@
+---
+layout: default
+---
+{% assign project = site.data.agency_projects | where: 'slug', page.project | first %}
+<article class="project-page agency-page agency-page--{{ project.visual_class }} shell">
+  <a class="text-link back-link" href="{{ '/#work' | relative_url }}">{% include icons/arrow.html %} Back to selected work</a>
+  <header class="project-intro agency-intro">
+    <div class="agency-intro__brand">{% if project.slug == "google-fiber" %}<span class="cover-brand cover-brand--fiber"><img src="{{ '/assets/logos/google-fiber.png' | relative_url }}" alt="Google Fiber" width="3000" height="2000"></span>{% elsif project.slug == "jot" %}<img src="{{ '/assets/logos/jot.png' | relative_url }}" alt="Jot" width="510" height="244">{% else %}<img src="{{ '/assets/logos/' | append: project.slug | append: '.svg' | relative_url }}" alt="{{ project.name }}" width="150" height="44">{% endif %}<span>With {{ project.agency }}</span></div>
+    <p class="eyebrow">{{ project.category }}</p>
+    <h1>{{ project.name }}<span>{{ project.headline }}</span></h1>
+    <div class="project-lead"><p>{{ project.context }}</p><a class="button" href="{{ project.source_url }}" target="_blank" rel="noopener noreferrer">{{ project.link_label }} {% include icons/arrow.html %}<span class="sr-only"> (opens in a new tab)</span></a></div>
+  </header>
+  <figure class="agency-figure">
+    <div class="agency-figure__image agency-visual--{{ project.visual_class }}"><img src="{{ project.image | relative_url }}" alt="{{ project.image_alt }}" width="{{ project.image_width }}" height="{{ project.image_height }}"></div>
+    <figcaption><a href="{{ project.source_url }}" target="_blank" rel="noopener noreferrer">{{ project.credit }}<span class="sr-only"> (opens in a new tab)</span></a></figcaption>
+  </figure>
+  <section class="agency-details section-space" aria-labelledby="contribution-title">
+    <div><p class="eyebrow">My contribution</p><h2 id="contribution-title">{{ project.category }}</h2><p class="agency-details__credit">With {{ project.agency }}</p></div>
+    <div><p class="agency-details__lead">{{ project.contribution }}</p><ul class="scope-tags">{% for item in project.scope %}<li>{{ item }}</li>{% endfor %}</ul><a class="text-link" href="{{ project.source_url }}" target="_blank" rel="noopener noreferrer">Explore the project at {{ project.source_name }} {% include icons/arrow.html %}<span class="sr-only"> (opens in a new tab)</span></a>{% if project.live_url %}<p class="agency-details__current-note">The site has changed since this first version. <a href="{{ project.live_url }}" target="_blank" rel="noopener noreferrer">Visit Jot's current site<span class="sr-only"> (opens in a new tab)</span></a>.</p>{% endif %}</div>
+  </section>
+  <nav class="related-work" aria-label="More agency projects">
+    <div class="section-heading"><div><p class="eyebrow">More collaborations</p><h2>Keep exploring.</h2></div><a class="text-link" href="{{ '/#independent-work' | relative_url }}">Independent projects {% include icons/arrow.html %}</a></div>
+    <div class="related-work__grid">{% for other in site.data.agency_projects %}{% unless other.slug == project.slug %}
+      <a class="related-work__card" href="{{ '/work/' | append: other.slug | append: '/' | relative_url }}">
+        <div class="related-work__visual agency-visual">{% include project-cover.html kind=other.visual_class %}</div>
+        <div class="related-work__caption"><div><h3>{{ other.name }}</h3><p>{{ other.category }}</p></div>{% include icons/arrow.html %}</div>
+      </a>
+    {% endunless %}{% endfor %}</div>
+  </nav>
+</article>
+{% include contact-section.html %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CreativeWork",
+  "name": {{ project.name | append: ' — ' | append: project.category | jsonify }},
+  "description": {{ project.contribution | jsonify }},
+  "url": {{ page.url | absolute_url | jsonify }},
+  "image": {{ project.image | absolute_url | jsonify }},
+  "contributor": {"@id": {{ '/' | absolute_url | append: '#andrew' | jsonify }}},
+  "creditText": {{ 'Work completed with ' | append: project.agency | jsonify }}
+}
+</script>

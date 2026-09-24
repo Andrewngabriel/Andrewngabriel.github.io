@@ -1,0 +1,35 @@
+<div class="capability-visual capability-visual--{{ include.kind }}" aria-hidden="true">
+  {% if include.kind == 'web' %}
+  <svg viewBox="0 0 320 210" fill="none" stroke="currentColor" stroke-width="1.5">
+    <rect class="scene-base" x="35" y="30" width="235" height="150" rx="8"/>
+    <path d="M35 53h235"/><circle cx="48" cy="42" r="2"/><circle cx="57" cy="42" r="2"/><circle cx="66" cy="42" r="2"/>
+    <path d="M56 78h66M56 90h46M56 119h78M56 129h65"/>
+    <rect class="scene-accent" x="56" y="145" width="48" height="15" rx="3" stroke="none"/>
+    <g class="scene-float"><rect class="scene-panel" x="164" y="72" width="89" height="94" rx="5"/><circle class="scene-accent" cx="209" cy="105" r="19" stroke="none"/><path d="m177 151 23-23 16 16 13-13 12 20"/></g>
+    <path class="scene-cursor" d="m135 139 1 26 7-7 7 12 6-4-8-11 10-1z"/>
+  </svg>
+  <span class="scene-label">Design → development</span>
+  {% elsif include.kind == 'mobile' %}
+  <svg viewBox="0 0 320 210" fill="none" stroke="currentColor" stroke-width="1.5">
+    <g class="scene-phone-back"><rect class="scene-panel" x="163" y="39" width="81" height="145" rx="13"/><path d="M190 47h26M191 174h25"/><rect x="175" y="68" width="57" height="47" rx="4"/><path d="M176 130h49M176 140h32M176 150h40"/></g>
+    <g class="scene-phone-front"><rect class="scene-base" x="75" y="22" width="90" height="164" rx="15"/><path d="M105 32h28M107 175h25"/><circle class="scene-accent" cx="120" cy="85" r="28" stroke="none"/><path d="m109 85 8 8 15-17M90 132h58M90 142h37M90 152h46"/></g>
+  </svg>
+  <span class="scene-label">iOS &amp; Android</span>
+  {% elsif include.kind == 'ai' %}
+  <svg viewBox="0 0 320 210" fill="none" stroke="currentColor" stroke-width="1.5">
+    <path class="scene-connections" d="M82 65h35v39h44m78-39h-35v39h-43M82 157h35v-53m122 53h-35v-53"/>
+    <g class="scene-tools"><rect class="scene-base" x="43" y="41" width="42" height="45" rx="7"/><path d="M53 54h22M53 62h22M53 70h12"/><rect class="scene-base" x="235" y="41" width="42" height="45" rx="7"/><path d="m249 53-7 10 7 10m14-20 7 10-7 10"/>
+    <rect class="scene-base" x="43" y="134" width="42" height="45" rx="7"/><ellipse cx="64" cy="146" rx="12" ry="4"/><path d="M52 146v17c0 6 24 6 24 0v-17m-24 8c0 6 24 6 24 0"/>
+    <rect class="scene-base" x="235" y="134" width="42" height="45" rx="7"/><path d="m246 158 7 7 15-18"/></g>
+    <g class="scene-agent"><rect class="scene-accent" x="135" y="78" width="52" height="52" rx="12"/><path d="m146 96 7 8-7 8m14 0h14"/></g>
+  </svg>
+  <span class="scene-label">Agents &amp; connected tools</span>
+  {% else %}
+  <svg viewBox="0 0 320 210" fill="none" stroke="currentColor" stroke-width="1.5">
+    <ellipse class="scene-orbit" cx="160" cy="113" rx="116" ry="40" transform="rotate(-23 160 113)" stroke-dasharray="3 7"/>
+    <g class="scene-cube"><path class="scene-base" d="m160 40 60 34v70l-60 35-60-35V74z"/><path class="scene-panel" d="m160 109 60-35v70l-60 35z"/><path class="scene-accent" d="m160 40 60 34-60 35-60-35z"/><path d="M160 109v70"/></g>
+    <circle class="scene-satellite scene-accent" cx="258" cy="76" r="9"/><circle cx="60" cy="150" r="5"/>
+  </svg>
+  <span class="scene-label">3D &amp; animation</span>
+  {% endif %}
+</div>
