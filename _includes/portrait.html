@@ -1,0 +1,10 @@
+<img{% if include.hero %} class="hero__portrait"{% endif %}
+  src="{{ '/assets/andrew-gabriel-480.webp' | relative_url }}"
+  srcset="{{ '/assets/andrew-gabriel-96.webp' | relative_url }} 96w,
+          {{ '/assets/andrew-gabriel-192.webp' | relative_url }} 192w,
+          {{ '/assets/andrew-gabriel-288.webp' | relative_url }} 288w,
+          {{ '/assets/andrew-gabriel-480.webp' | relative_url }} 480w,
+          {{ '/assets/andrew-gabriel-768.webp' | relative_url }} 768w"
+  sizes="{{ include.sizes }}"
+  alt="Andrew Gabriel" width="480" height="640"
+  {% if include.hero %}fetchpriority="high"{% else %}loading="lazy" decoding="async"{% endif %}>

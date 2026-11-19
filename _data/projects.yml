@@ -15,13 +15,17 @@
       text: Look up companies and follow the market information behind investment decisions.
   url: https://pachi.money
   link_label: Visit Pachi Money
-  image: /assets/projects/pachi-screenshot.png
+  image: /assets/projects/pachi-screenshot.webp
+  image_small: /assets/projects/pachi-screenshot-480.webp
+  image_small_width: 480
+  image_small_height: 326
   image_alt: Pachi Money homepage with portfolio analysis, dividend income, and market data tools
   image_width: 1200
   image_height: 813
   color: sage
   screens:
-    - src: /assets/projects/pachi-screenshot.png
+    - src: /assets/projects/pachi-screenshot.webp
+      src_small: /assets/projects/pachi-screenshot-640.webp
       alt: Pachi Money homepage showing investment tools and portfolio analysis
       label: Web experience
       width: 1200
@@ -43,18 +47,18 @@
       text: Record drives alongside trip information.
   url: https://apps.apple.com/us/app/auto-journal-dashcam-app/id1672878369
   link_label: View on the App Store
-  image: /assets/projects/auto-journal-screen1.png
+  image: /assets/projects/auto-journal-screen1.webp
   image_alt: Auto Journal trip detail screen displaying a recorded route on a map
   image_width: 392
   image_height: 696
   color: blue
   screens:
-    - src: /assets/projects/auto-journal-screen1.png
+    - src: /assets/projects/auto-journal-screen1.webp
       alt: Auto Journal route map with trip start and finish information
       label: Route detail
       width: 392
       height: 696
-    - src: /assets/projects/auto-journal-screen2.png
+    - src: /assets/projects/auto-journal-screen2.webp
       alt: Auto Journal trip history with a recorded journey and start trip button
       label: Trip history
       width: 392
@@ -76,18 +80,18 @@
       text: A radio experience built for iOS and Android with Flutter.
   url: https://apps.apple.com/gr/app/egy-fm-egyptian-radio/id1499210256
   link_label: View on the App Store
-  image: /assets/projects/egyfm-screen1.png
+  image: /assets/projects/egyfm-screen1.webp
   image_alt: Egy FM station browser showing Egyptian radio stations and playback controls
   image_width: 392
   image_height: 696
   color: sand
   screens:
-    - src: /assets/projects/egyfm-screen1.png
+    - src: /assets/projects/egyfm-screen1.webp
       alt: Egy FM grid of Egyptian radio stations with playback controls
       label: Station browser
       width: 392
       height: 696
-    - src: /assets/projects/egyfm-screen2.png
+    - src: /assets/projects/egyfm-screen2.webp
       alt: Egy FM station list with music categories, favorites, and playback controls
       label: Station list
       width: 392

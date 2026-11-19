@@ -37,7 +37,9 @@
     }
   });
   if ('IntersectionObserver' in window && !reducedMotion.matches) {
-    var pending = [];
+    var pending = Array.from(document.querySelectorAll('[data-reveal]')).filter(function (element) {
+      return element.getBoundingClientRect().top > window.innerHeight;
+    });
     var revealObserver = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
         if (entry.isIntersecting) {
@@ -46,12 +48,9 @@
         }
       });
     }, { threshold: 0, rootMargin: '0px 0px 40px 0px' });
-    document.querySelectorAll('[data-reveal]').forEach(function (element) {
-      if (element.getBoundingClientRect().top > window.innerHeight) {
-        pending.push(element);
-        revealObserver.observe(element);
-        element.classList.add('reveal-pending');
-      }
+    pending.forEach(function (element) {
+      element.classList.add('reveal-pending');
+      revealObserver.observe(element);
     });
     function revealAll() {
       pending.forEach(function (element) { element.classList.remove('reveal-pending'); });
@@ -75,7 +74,11 @@
     var buttons = controls.querySelectorAll('button');
     buttons.forEach(function (button, index) {
       button.addEventListener('click', function () {
-        panels.forEach(function (panel, panelIndex) { panel.hidden = panelIndex !== index; });
+        panels.forEach(function (panel, panelIndex) {
+          var selected = panelIndex === index;
+          panel.hidden = !selected;
+          panel.classList.toggle('is-selected', selected);
+        });
         buttons.forEach(function (item, buttonIndex) { item.setAttribute('aria-pressed', String(buttonIndex === index)); });
       });
     });
@@ -113,17 +116,22 @@
     var links = Array.from(menu.querySelectorAll('[data-section]'));
     var indicator = menu.querySelector('.nav-indicator');
     var activeLink = menu.querySelector('[aria-current]');
+    var activeSection = null;
     var hoveredLink = null;
     var focusedLink = null;
     var contactLink = document.querySelector('.nav-contact');
     function positionIndicator() {
       var target = hoveredLink || focusedLink || activeLink;
-      indicator.style.opacity = target ? '1' : '0';
-      if (!target) return;
-      indicator.style.width = target.getBoundingClientRect().width + 'px';
-      indicator.style.transform = 'translateX(' + (target.getBoundingClientRect().left - menu.getBoundingClientRect().left) + 'px)';
+      if (!target) { indicator.style.opacity = '0'; return; }
+      var bounds = target.getBoundingClientRect();
+      var offset = bounds.left - menu.getBoundingClientRect().left;
+      indicator.style.opacity = '1';
+      indicator.style.width = bounds.width + 'px';
+      indicator.style.transform = 'translateX(' + offset + 'px)';
     }
     function setActive(id) {
+      if (id === activeSection) return false;
+      activeSection = id;
       activeLink = null;
       links.forEach(function (link) {
         var current = link.dataset.section === id;
@@ -134,7 +142,7 @@
         if (id === 'contact') contactLink.setAttribute('aria-current', 'location');
         else contactLink.removeAttribute('aria-current');
       }
-      positionIndicator();
+      return true;
     }
     links.forEach(function (link) {
       link.addEventListener('pointerenter', function (event) { if (event.pointerType !== 'touch') { hoveredLink = link; positionIndicator(); } });
@@ -146,28 +154,43 @@
     var openSource = document.getElementById('open-source');
     var about = document.getElementById('about');
     var contact = document.getElementById('contact');
+    var header = document.querySelector('.site-header');
     function updateSection() {
-      if (!work) { positionIndicator(); return; }
-      var line = document.querySelector('.site-header').getBoundingClientRect().bottom + 36;
+      if (!work) return false;
+      var line = header.getBoundingClientRect().bottom + 36;
       var id = '';
       if (work.getBoundingClientRect().top <= line) id = 'work';
-      if (openSource && openSource.getBoundingClientRect().top <= line && openSource.getBoundingClientRect().bottom > line) id = 'open-source';
+      var openSourceBounds = openSource && openSource.getBoundingClientRect();
+      if (openSourceBounds && openSourceBounds.top <= line && openSourceBounds.bottom > line) id = 'open-source';
       if (about && about.getBoundingClientRect().top <= line) id = 'about';
-      if (contact && (contact.getBoundingClientRect().top <= line || (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2 && contact.getBoundingClientRect().top < window.innerHeight))) id = 'contact';
-      setActive(id);
+      var contactBounds = contact && contact.getBoundingClientRect();
+      if (contactBounds && (contactBounds.top <= line || (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2 && contactBounds.top < window.innerHeight))) id = 'contact';
+      return setActive(id);
     }
     var navFrame = 0;
+    var resizePending = true;
     function scheduleNav() {
       if (navFrame) return;
-      navFrame = requestAnimationFrame(function () { navFrame = 0; updateSection(); });
+      navFrame = requestAnimationFrame(function () {
+        navFrame = 0;
+        var sectionChanged = updateSection();
+        if (sectionChanged || resizePending) {
+          resizePending = false;
+          positionIndicator();
+        }
+      });
+    }
+    function scheduleResize() {
+      resizePending = true;
+      scheduleNav();
     }
     window.addEventListener('scroll', scheduleNav, { passive: true });
-    window.addEventListener('resize', scheduleNav);
+    window.addEventListener('resize', scheduleResize);
     window.addEventListener('hashchange', scheduleNav);
-    window.addEventListener('pageshow', scheduleNav);
-    if ('ResizeObserver' in window) new ResizeObserver(scheduleNav).observe(menu);
+    window.addEventListener('pageshow', scheduleResize);
+    if ('ResizeObserver' in window) new ResizeObserver(scheduleResize).observe(menu);
     menu.classList.add('has-indicator');
-    updateSection();
+    scheduleNav();
   }
 
   // A small CSS 3D interaction: no render loop or graphics-library download.

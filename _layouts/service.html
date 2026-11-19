@@ -13,7 +13,10 @@ layout: default
   <section class="service-proof" aria-labelledby="proof-title"><p class="eyebrow">Relevant work</p><h2 id="proof-title">{{ page.proof_heading }}</h2><div class="service-projects">
     {% assign all_projects = site.data.agency_projects | concat: site.data.projects %}
     {% for slug in page.projects %}{% assign project = all_projects | where: 'slug', slug | first %}
-    <article><a href="{{ '/work/' | append: project.slug | append: '/' | relative_url }}"><div class="service-project-image service-project-image--{{ page.kind }}"><img src="{{ project.image | relative_url }}" alt="{{ project.image_alt }}" width="{{ project.image_width }}" height="{{ project.image_height }}" loading="lazy"></div><h3>{{ project.name }} {% include icons/arrow.html %}</h3></a><p>{{ project.summary }}</p>{% if project.credit %}<small>{{ project.credit }}</small>{% endif %}</article>
+    <article><a href="{{ '/work/' | append: project.slug | append: '/' | relative_url }}"><div class="service-project-image service-project-image--{{ page.kind }}">
+      <img src="{{ project.image | relative_url }}" alt="{{ project.image_alt }}" width="{{ project.image_width }}" height="{{ project.image_height }}" loading="lazy" decoding="async"
+        {% if project.image_small %}srcset="{{ project.image_small | relative_url }} {{ project.image_small_width | default: 640 }}w, {{ project.image | relative_url }} {{ project.image_width }}w" sizes="(max-width: 700px) calc(100vw - 40px), (max-width: 1000px) calc((100vw - 94px) / 2), (max-width: 1216px) calc((100vw - 126px) / 2), 545px"{% endif %}>
+    </div><h3>{{ project.name }} {% include icons/arrow.html %}</h3></a><p>{{ project.summary }}</p>{% if project.credit %}<small>{{ project.credit }}</small>{% endif %}</article>
     {% endfor %}
   </div></section>
   {% endif %}

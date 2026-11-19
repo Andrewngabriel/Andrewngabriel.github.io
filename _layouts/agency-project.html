@@ -5,13 +5,16 @@ layout: default
 <article class="project-page agency-page agency-page--{{ project.visual_class }} shell">
   <a class="text-link back-link" href="{{ '/#work' | relative_url }}">{% include icons/arrow.html %} Back to selected work</a>
   <header class="project-intro agency-intro">
-    <div class="agency-intro__brand">{% if project.slug == "google-fiber" %}<span class="cover-brand cover-brand--fiber"><img src="{{ '/assets/logos/google-fiber.png' | relative_url }}" alt="Google Fiber" width="3000" height="2000"></span>{% elsif project.slug == "jot" %}<img src="{{ '/assets/logos/jot.png' | relative_url }}" alt="Jot" width="510" height="244">{% else %}<img src="{{ '/assets/logos/' | append: project.slug | append: '.svg' | relative_url }}" alt="{{ project.name }}" width="150" height="44">{% endif %}<span>With {{ project.agency }}</span></div>
+    <div class="agency-intro__brand">{% if project.slug == "google-fiber" %}<span class="cover-brand cover-brand--fiber"><img src="{{ '/assets/logos/google-fiber.webp' | relative_url }}" alt="Google Fiber" width="600" height="400"></span>{% elsif project.slug == "jot" %}<img src="{{ '/assets/logos/jot.png' | relative_url }}" alt="Jot" width="510" height="244">{% else %}<img src="{{ '/assets/logos/' | append: project.slug | append: '.svg' | relative_url }}" alt="{{ project.name }}" width="150" height="44">{% endif %}<span>With {{ project.agency }}</span></div>
     <p class="eyebrow">{{ project.category }}</p>
     <h1>{{ project.name }}<span>{{ project.headline }}</span></h1>
     <div class="project-lead"><p>{{ project.context }}</p><a class="button" href="{{ project.source_url }}" target="_blank" rel="noopener noreferrer">{{ project.link_label }} {% include icons/arrow.html %}<span class="sr-only"> (opens in a new tab)</span></a></div>
   </header>
   <figure class="agency-figure">
-    <div class="agency-figure__image agency-visual--{{ project.visual_class }}"><img src="{{ project.image | relative_url }}" alt="{{ project.image_alt }}" width="{{ project.image_width }}" height="{{ project.image_height }}"></div>
+    <div class="agency-figure__image agency-visual--{{ project.visual_class }}">
+      <img src="{{ project.image | relative_url }}" alt="{{ project.image_alt }}" width="{{ project.image_width }}" height="{{ project.image_height }}" fetchpriority="high"
+        {% if project.image_small %}srcset="{{ project.image_small | relative_url }} 640w, {{ project.image | relative_url }} {{ project.image_width }}w" sizes="{% if project.slug == 'exo' %}(max-width: 700px) calc(100vw - 90px), (max-width: 1000px) calc(100vw - 184px), 843px{% else %}(max-width: 700px) calc(100vw - 40px), (max-width: 1000px) calc(100vw - 64px), (max-width: 1216px) calc(100vw - 96px), 1120px{% endif %}"{% endif %}>
+    </div>
     <figcaption><a href="{{ project.source_url }}" target="_blank" rel="noopener noreferrer">{{ project.credit }}<span class="sr-only"> (opens in a new tab)</span></a></figcaption>
   </figure>
   <section class="agency-details section-space" aria-labelledby="contribution-title">

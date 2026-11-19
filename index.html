@@ -5,20 +5,15 @@ description: Andrew Gabriel helps agencies and product teams build software acro
 ---
 <div class="shell">
   <section class="hero" aria-labelledby="intro-title">
-    <div class="hero__intro">
-      <h1 id="intro-title">Full-stack software,<br> <em>built with care.</em></h1>
-      <p class="hero__description">I’m Andrew, a New York City software engineer for agencies and product teams. I work across front-end experiences, back-end systems, and useful AI integrations. My background includes <strong>HBO Max</strong>, agency work at <strong>Red Antler</strong>, and products I’ve built independently.</p>
-      <div class="hero__actions">
-        <a class="button" href="#work">Explore my work {% include icons/arrow.html %}</a>
-        <a class="text-link" href="#contact">Discuss a project {% include icons/arrow.html %}</a>
-      </div>
+    <h1 id="intro-title">Full-stack software,<br> <em>built with care.</em></h1>
+    <p class="hero__description">I’m Andrew. I build web experiences, backend systems, and practical AI tools from New York City. My work includes <strong>HBO Max</strong>, agency projects with <strong>Red Antler</strong>, and products I’ve built on my own.</p>
+    <div class="hero__photo">
+      {% include portrait.html hero=true sizes="(max-width: 700px) clamp(104px, 28vw, 176px), (max-width: 1000px) 180px, 230px" %}
     </div>
-    <aside class="hero__aside" aria-label="Introduction to Andrew">
-      <div class="hero__photo">
-      <img class="hero__portrait" src="{{ '/assets/andrew-gabriel.jpg' | relative_url }}" alt="Andrew Gabriel" width="480" height="640" fetchpriority="high">
-      </div>
-      <p class="hero__caption">A moment in Puerto Rico, 2026.</p>
-    </aside>
+    <div class="hero__actions">
+      <a class="button" href="#work">Explore my work {% include icons/arrow.html %}</a>
+      <a class="text-link" href="#contact">Discuss a project {% include icons/arrow.html %}</a>
+    </div>
   </section>
   <div class="credibility" data-marquee>
     <div class="credibility-caption"><p>Some of the brands<br> <strong>I’ve worked with.</strong></p><button class="marquee-toggle" type="button" aria-pressed="false" hidden>Pause slider</button></div>
@@ -26,10 +21,10 @@ description: Andrew Gabriel helps agencies and product teams build software acro
       <div class="brand-track"><div class="brand-roster">
     <span class="brand-logo brand-logo--wbd">{% include wbd-logo.html %}</span>
     <span class="brand-logo brand-logo--antler"><img src="{{ '/assets/logos/red-antler.png' | relative_url }}" alt="Red Antler" width="140" height="70"><span aria-hidden="true">Red Antler</span></span>
-    <span class="brand-logo brand-logo--discovery"><img src="{{ '/assets/logos/discovery.svg' | relative_url }}" alt="Discovery" width="145" height="38"></span>
+    <span class="brand-logo brand-logo--discovery"><img src="{{ '/assets/logos/discovery.webp' | relative_url }}" alt="Discovery" width="480" height="99"></span>
     <span class="brand-logo brand-logo--vw"><img src="{{ '/assets/logos/volkswagen.svg' | relative_url }}" alt="Volkswagen" width="52" height="52"></span>
     <span class="brand-logo brand-logo--novo"><img src="{{ '/assets/logos/novo-nordisk.svg' | relative_url }}" alt="Novo Nordisk" width="92" height="70"></span>
-    <span class="brand-logo brand-logo--fiber"><img src="{{ '/assets/logos/google-fiber.png' | relative_url }}" alt="Google Fiber" width="3000" height="2000"></span>
+    <span class="brand-logo brand-logo--fiber"><img src="{{ '/assets/logos/google-fiber.webp' | relative_url }}" alt="Google Fiber" width="600" height="400"></span>
       </div></div>
     </div>
   </div>
@@ -69,12 +64,16 @@ description: Andrew Gabriel helps agencies and product teams build software acro
           {% if forloop.first %}
           <div class="browser-frame">
             <div class="browser-frame__bar" aria-hidden="true"><i></i><i></i><i></i><span>pachi.money</span></div>
-            <img src="{{ project.image | relative_url }}" alt="{{ project.image_alt }}" width="{{ project.image_width }}" height="{{ project.image_height }}" loading="lazy">
+            <img src="{{ project.image_small | default: project.image | relative_url }}" alt="{{ project.image_alt }}" width="{{ project.image_small_width | default: project.image_width }}" height="{{ project.image_small_height | default: project.image_height }}" loading="lazy" decoding="async">
           </div>
           {% else %}
           <div class="phone-pair">
             {% for screen in project.screens %}
-            <img src="{{ screen.src | relative_url }}" alt="{{ screen.alt }}" width="{{ screen.width }}" height="{{ screen.height }}" loading="lazy">
+            <div class="phone-shell">
+              <div class="phone-shell__face">
+                <img src="{{ screen.src | relative_url }}" alt="{{ screen.alt }}" width="{{ screen.width }}" height="{{ screen.height }}" loading="lazy" decoding="async">
+              </div>
+            </div>
             {% endfor %}
           </div>
           {% endif %}
@@ -118,13 +117,17 @@ description: Andrew Gabriel helps agencies and product teams build software acro
 
 <section class="about-section" id="about" aria-labelledby="about-title">
   <div class="shell about-grid">
+    <div class="about-heading" data-reveal>
+      <p class="eyebrow">03 / The person behind the work</p>
+      <h2 id="about-title">Hi, I’m Andrew.</h2>
+    </div>
     <div class="about-photo" data-reveal>
-      <img src="{{ '/assets/andrew-gabriel.jpg' | relative_url }}" alt="Andrew Gabriel wearing sunglasses against an orange background" width="480" height="640" loading="lazy">
+      <div class="about-photo__frame">
+        {% include portrait.html sizes="(max-width: 520px) clamp(135px, 35vw, 176px), (max-width: 700px) 39vw, (max-width: 1000px) calc((100vw - 119px) * 0.47), (max-width: 1216px) calc((100vw - 160px) * 0.47), 495px" %}
+      </div>
       <p>Andrew Gabriel / Software engineer</p>
     </div>
     <div class="about-copy" data-reveal>
-      <p class="eyebrow">03 / The person behind the work</p>
-      <h2 id="about-title">Hi, I’m Andrew.</h2>
       <p>For 8+ years, I’ve worked across streaming products, agency experiences, and software I built myself. That includes HBO Max at Warner Bros. Discovery, frontend development at Red Antler, and work for brands such as Google Fiber, Volkswagen, Novo Nordisk, and EA Sports.</p>
       <p>My toolkit spans React and Next.js, Node.js, Go, PostgreSQL, REST APIs, and AWS. I enjoy moving between the experience people see and the systems that make it work, then making complex projects feel manageable through clear priorities and close collaboration.</p>
       <p>I’m especially interested in AI features that solve a defined problem and fit the software a team already uses.</p>

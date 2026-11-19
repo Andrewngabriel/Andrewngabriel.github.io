@@ -11,6 +11,7 @@
     - Three.js development with 3D assets
     - Contentful CMS integration
   image: /assets/projects/exo.webp
+  image_small: /assets/projects/exo-640.webp
   image_alt: Exo handheld ultrasound probe resting on a phone displaying its application
   image_width: 843
   image_height: 436
@@ -31,6 +32,7 @@
     - Animation engine development
     - Digital campaign advertising
   image: /assets/projects/google-fiber.webp
+  image_small: /assets/projects/google-fiber-640.webp
   image_alt: Google Fiber campaign billboard with blue typography, photographed against greenery
   image_width: 1920
   image_height: 1131
@@ -51,6 +53,7 @@
     - Frontend implementation
     - Collaboration within the Red Antler team
   image: /assets/projects/archer.webp
+  image_small: /assets/projects/archer-640.webp
   image_alt: Archer campaign image showing a passenger beside an aircraft
   image_width: 1920
   image_height: 1131
@@ -72,6 +75,7 @@
     - Scroll-driven homepage animation
     - Frontend implementation
   image: /assets/projects/jot.webp
+  image_small: /assets/projects/jot-640.webp
   image_alt: Jot concentrated coffee bottle surrounded by cups in Red Antler campaign imagery
   image_width: 1920
   image_height: 1132

@@ -13,7 +13,9 @@ layout: default
     <div class="gallery__images">
       {% for screen in project.screens %}
       <figure id="screen-{{ forloop.index }}" data-gallery-panel>
-        <img src="{{ screen.src | relative_url }}" alt="{{ screen.alt }}" width="{{ screen.width }}" height="{{ screen.height }}" {% unless forloop.first %}loading="lazy"{% endunless %}>
+        <img src="{{ screen.src | relative_url }}" alt="{{ screen.alt }}" width="{{ screen.width }}" height="{{ screen.height }}"
+          {% if screen.src_small %}srcset="{{ screen.src_small | relative_url }} 640w, {{ screen.src | relative_url }} {{ screen.width }}w" sizes="(max-width: 700px) calc(100vw - 76px), (max-width: 1000px) calc(100vw - 174px), (max-width: 1216px) calc(100vw - 206px), 1010px"{% endif %}
+          {% if forloop.first %}fetchpriority="high"{% else %}loading="lazy" decoding="async"{% endif %}>
         <figcaption>{{ screen.label }}</figcaption>
       </figure>
       {% endfor %}
