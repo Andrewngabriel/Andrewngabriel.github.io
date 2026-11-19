@@ -73,15 +73,10 @@ ul,ol { margin: 0; padding: 0; list-style: none; }
 @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .site-nav { background: rgba(252,249,242,.65); -webkit-backdrop-filter: blur(20px) saturate(145%); backdrop-filter: blur(20px) saturate(145%); }
 }
-.site-brand { position: relative; display: flex; align-items: center; min-width: 0; margin-right: auto; }
-.wordmark { min-width: 0; min-height: 44px; display: inline-flex; align-items: center; padding-inline: 4px; perspective: 360px; }
+.wordmark { min-width: 0; min-height: 44px; display: inline-flex; align-items: center; margin-right: auto; padding-inline: 4px; }
 .wordmark__art { position: relative; display: block; min-width: 0; }
-.wordmark-motion { display: grid; flex: 0 0 44px; width: 44px; height: 44px; place-items: center; padding: 0; border: 0; border-radius: 50%; background: transparent; color: var(--accent); }
-.wordmark-motion svg { box-sizing: content-box; padding: 5px; border: 1px solid var(--line); border-radius: 50%; }
-.wordmark-motion[aria-pressed=true] svg { border-color: var(--accent); background: var(--accent); color: var(--paper); }
-.wordmark-motion-status { position: absolute; top: calc(100% + 10px); left: 0; z-index: 2; width: max-content; max-width: min(260px, 80vw); pointer-events: none; }
-.wordmark-motion-status:not(:empty) { padding: 6px 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--paper); color: var(--ink); font-size: 13px; }
-@media (prefers-reduced-motion: no-preference) {
+@media (any-hover: hover) and (any-pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .wordmark { perspective: 360px; }
   .wordmark__art {
     transform-style: preserve-3d;
     transform: rotateX(calc(var(--wordmark-pitch,0deg) + var(--wordmark-press,0deg))) rotateY(var(--wordmark-yaw,0deg)) rotateZ(var(--wordmark-bank,0deg));
@@ -644,7 +639,6 @@ a.brand-logo:hover > img,a.brand-logo:hover > .wbd-lockup { transform: translate
 @media (prefers-reduced-motion: reduce) {
  .nav-indicator,.footer-signature img { transition: none; }
  .footer-signature img,.footer-signature:focus-visible img,.nav-socials a:hover { transform: none; }
- .wordmark-motion { display: none; }
 }
 
 // Content-based segments keep equal space between navigation labels.
@@ -696,8 +690,7 @@ a.brand-logo:hover > img,a.brand-logo:hover > .wbd-lockup { transform: translate
 @media (max-width: 700px) {
  .site-header { padding-block: 8px; }
  .site-nav { display: grid; grid-template-columns: minmax(0,1fr) auto auto; gap: 6px 8px; min-height: 64px; padding: 7px 10px; border-radius: 14px; }
- .site-brand { grid-column: 1; grid-row: 1; margin-right: 0; }
- .wordmark { padding: 0; }
+ .wordmark { grid-column: 1; grid-row: 1; justify-self: start; margin-right: 0; padding: 0; }
  .wordmark .signature-writing { width: clamp(140px,34vw,176px); }
  .nav-socials { grid-column: 2; grid-row: 1; gap: 0; }
  .nav-socials a { width: 28px; }
@@ -733,17 +726,12 @@ a.brand-logo:hover > img,a.brand-logo:hover > .wbd-lockup { transform: translate
  .nav-socials { grid-column: 3; }
  .nav-contact { grid-column: 4; }
 }
-@media (max-width: 370px), (max-width: 480px) and (any-pointer: coarse) {
+@media (max-width: 370px) {
  .site-nav { grid-template-columns: minmax(0,1fr) auto; }
  .nav-menu { grid-column: 1; }
  .nav-socials { grid-row: 2; }
  .nav-socials a { width: 25px; }
  .nav-contact { grid-column: 2; justify-self: end; }
-}
-@media (min-width: 620px) and (max-width: 800px) and (any-pointer: coarse) {
- .nav-menu { width: clamp(184px,31vw,225px); }
-}
-@media (max-width: 370px) {
  .independent-section .project-grid { gap: 24px 12px; }
  .independent-section .project__info h3 { font-size: 18px; }
 }

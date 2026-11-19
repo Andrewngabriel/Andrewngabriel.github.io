@@ -198,29 +198,19 @@
     if (!logo) return;
 
     var art = logo.querySelector('.wordmark__art');
-    var toggle = logo.parentElement.querySelector('[data-wordmark-motion]');
-    var status = logo.parentElement.querySelector('[data-wordmark-motion-status]');
-    var desktop = window.matchMedia('(any-hover: hover) and (any-pointer: fine)');
-    var touch = window.matchMedia('(any-pointer: coarse)');
-    var Orientation = window.DeviceOrientationEvent;
+    var interactive = window.matchMedia('(any-hover: hover) and (any-pointer: fine) and (prefers-reduced-motion: no-preference)');
     var pointer;
     var frame = 0;
     var previousScroll = window.scrollY;
     var scrollTilt = 0;
     var scrollTimer;
-    var motionEnabled = false;
-    var neutral;
-    var tiltX = 0;
-    var tiltY = 0;
-    var motionTimer;
-    var statusTimer;
 
     function clamp(value) { return Math.max(-1, Math.min(1, value)); }
 
     function render() {
       frame = 0;
-      var x = tiltX;
-      var y = tiltY;
+      var x = 0;
+      var y = 0;
       if (pointer) {
         var bounds = logo.getBoundingClientRect();
         x = clamp((pointer.clientX - bounds.left) / bounds.width * 2 - 1);
@@ -245,102 +235,33 @@
     }
 
     logo.addEventListener('pointermove', function (event) {
-      if (reducedMotion.matches || event.pointerType === 'touch') return;
+      if (!interactive.matches || event.pointerType === 'touch') return;
       pointer = event;
       schedule();
     }, { passive: true });
     logo.addEventListener('pointerleave', function () {
+      if (!pointer) return;
       pointer = null;
       schedule();
     });
     window.addEventListener('scroll', function () {
       var delta = window.scrollY - previousScroll;
       previousScroll = window.scrollY;
-      if (!delta || !desktop.matches || reducedMotion.matches) return;
+      if (!delta || !interactive.matches) return;
       scrollTilt = clamp(delta / 36);
       clearTimeout(scrollTimer);
       scrollTimer = setTimeout(resetScroll, 150);
       schedule();
     }, { passive: true });
 
-    function showStatus(message) {
-      clearTimeout(statusTimer);
-      status.textContent = message;
-      if (message) statusTimer = setTimeout(function () { status.textContent = ''; }, 3800);
-    }
-
-    function onOrientation(event) {
-      if (!Number.isFinite(event.beta) || !Number.isFinite(event.gamma)) return;
-      clearTimeout(motionTimer);
-      var angle = window.screen.orientation ? window.screen.orientation.angle : (window.orientation || 0);
-      // Calibrate to the way the visitor is holding their phone, including after rotation.
-      if (!neutral || neutral.angle !== angle) neutral = { beta: event.beta, gamma: event.gamma, angle: angle };
-      var beta = ((event.beta - neutral.beta + 540) % 360 - 180) / 24;
-      var gamma = (event.gamma - neutral.gamma) / 24;
-      var radians = angle * Math.PI / 180;
-      var x = Math.round(clamp(gamma * Math.cos(radians) + beta * Math.sin(radians)) * 20) / 20;
-      var y = Math.round(clamp(beta * Math.cos(radians) - gamma * Math.sin(radians)) * 20) / 20;
-      if (x === tiltX && y === tiltY) return;
-      tiltX = x;
-      tiltY = y;
-      schedule();
-    }
-
-    function syncSensor() {
-      window.removeEventListener('deviceorientation', onOrientation);
-      clearTimeout(motionTimer);
-      neutral = null;
-      tiltX = tiltY = 0;
-      schedule();
-      if (!motionEnabled || document.hidden) return;
-      window.addEventListener('deviceorientation', onOrientation, { passive: true });
-      motionTimer = setTimeout(function () {
-        setMotion(false);
-        showStatus('Phone motion is unavailable.');
-      }, 2500);
-    }
-
-    function setMotion(enabled) {
-      motionEnabled = enabled;
-      toggle.setAttribute('aria-pressed', String(enabled));
-      syncSensor();
-    }
-
-    function updateControl() {
-      toggle.hidden = reducedMotion.matches || !touch.matches || !window.isSecureContext || !Orientation;
-      if (toggle.hidden && motionEnabled) setMotion(false);
-      if (reducedMotion.matches) {
-        pointer = null;
-        resetScroll();
-        showStatus('');
-      }
-    }
-
-    toggle.addEventListener('click', async function () {
-      showStatus('');
-      if (motionEnabled) { setMotion(false); return; }
-      toggle.disabled = true;
-      try {
-        if (typeof Orientation.requestPermission === 'function' && await Orientation.requestPermission() !== 'granted') {
-          showStatus('Motion access was declined.');
-          return;
-        }
-        if (!toggle.hidden) setMotion(true);
-      } catch (error) {
-        showStatus('Phone motion is unavailable.');
-      } finally {
-        toggle.disabled = false;
-      }
-    });
-    document.addEventListener('visibilitychange', function () {
-      pointer = null;
+    function resetInteraction() {
       previousScroll = window.scrollY;
+      if (!pointer && !scrollTilt) return;
+      pointer = null;
       resetScroll();
-      if (motionEnabled) syncSensor();
-    });
-    if (reducedMotion.addEventListener) reducedMotion.addEventListener('change', updateControl);
-    if (touch.addEventListener) touch.addEventListener('change', updateControl);
-    updateControl();
+    }
+    document.addEventListener('visibilitychange', resetInteraction);
+    if (interactive.addEventListener) interactive.addEventListener('change', resetInteraction);
   }
   initWordmark();
 
