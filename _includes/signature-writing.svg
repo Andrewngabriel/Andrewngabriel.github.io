@@ -1,0 +1,52 @@
+<svg class="signature-writing" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 250 80" width="250" height="80">
+  <style>
+    @media screen and (prefers-reduced-motion: no-preference) {
+      .signature-writing .ink { mask: url(#signature-pen); }
+      .signature-writing .stroke {
+        visibility: hidden;
+        stroke-dasharray: 1 1;
+        animation: signature-write var(--duration) var(--ease, linear) var(--start) forwards;
+        animation-play-state: var(--signature-play, {{ include.initial_state | default: 'paused' }});
+      }
+      .signature-writing .complete {
+        visibility: hidden;
+        animation: signature-finish 1ms 2295ms forwards;
+        animation-play-state: var(--signature-play, {{ include.initial_state | default: 'paused' }});
+      }
+    }
+    @keyframes signature-write {
+      from { visibility: visible; stroke-dashoffset: 1; }
+      to { visibility: visible; stroke-dashoffset: 0; }
+    }
+    @keyframes signature-finish { to { visibility: visible; } }
+  </style>
+  <defs>
+    <!-- Centerlines guide the reveal. Stroke width and pressure come from the original ink below. -->
+    <!-- Keep the crossbar clear while the two upright strokes pass through it. -->
+    <clipPath id="signature-uprights">
+      <path d="M0 0h250v47.5H0z M0 54.5h250V80H0z M31.6 47.5H34l-4.2 7H26.9Z M51.6 47.5h2.7l-2.3 7h-2.4Z"/>
+    </clipPath>
+    <mask id="signature-pen" maskUnits="userSpaceOnUse" x="0" y="0" width="250" height="80">
+      <g fill="none" stroke="white" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round">
+        <path class="stroke" pathLength="1" clip-path="url(#signature-uprights)" style="--start: 30ms; --duration: 560ms; --ease: cubic-bezier(.34,.12,.56,1)"
+          d="M24.8 61.4C28.5 48.7 50.7 21.6 63.8 17.1Q69 14.4 63.6 24.4C57.5 38.7 48.2 55 48.4 63.7Q48.3 69.7 53.4 63.4"/>
+        <path class="stroke" pathLength="1" style="--start: 590ms; --duration: 285ms"
+          d="M53.4 63.4C60 55 76.4 45.3 82.5 44.9Q85.7 43.1 82.9 48L80 52.7C86.9 47.9 95.9 40.6 99 43.5C101.8 45 89.7 54.6 94.9 53.7C102.1 51.5 111.1 43.4 120.2 43.8"/>
+        <path class="stroke" pathLength="1" style="--start: 875ms; --duration: 415ms; --ease: cubic-bezier(.31,.31,.62,.84)"
+          d="M120.2 43.8C117.7 42.9 109.5 48.1 110.6 53.6Q111.7 58 123 45.7C131.7 36.4 143.5 24.6 140.2 23.2C136.4 21.9 128.9 36.6 124.3 45.3Q117.5 61.1 126.5 53.8"/>
+        <path class="stroke" pathLength="1" style="--start: 1290ms; --duration: 230ms"
+          d="M126.5 53.8C133.1 49.7 143 45 146.5 42.1C142.9 49.6 148.3 47 154.6 43.9C153.4 46.6 150.8 55.8 155 53.6"/>
+        <path class="stroke" pathLength="1" style="--start: 1520ms; --duration: 210ms"
+          d="M155 53.6C162 51.3 167.6 46.9 173 47C176.5 47.2 182.6 44.3 180.2 42.4C177.4 39.6 169.9 44.7 171.7 50C174.1 56.1 184.4 53.3 191 49.4"/>
+        <path class="stroke" pathLength="1" style="--start: 1730ms; --duration: 315ms; --ease: cubic-bezier(.24,.36,.71,.9)"
+          d="M191 49.4Q199.6 44.8 205.3 44.2C201.6 47.4 194 58.6 200.5 54.5Q209 50.4 212.5 44.8C210.1 49.2 207.3 56.9 213.4 53.3Q219.2 50.3 222.4 44.1C219.8 44.3 215.4 51.4 220.3 51.7Q227.5 52.1 231.4 48.7"/>
+        <!-- Lift the pen and cross the capital A. -->
+        <path class="stroke" pathLength="1" style="--start: 2145ms; --duration: 150ms; --ease: ease-out"
+          d="M18.6 54.2C25 47.6 45.2 46.8 54.5 49"/>
+      </g>
+      <rect class="complete" width="250" height="80" fill="white"/>
+    </mask>
+  </defs>
+  <!-- Lossless indexed copy of signature-black.png, embedded so the pen and ink load together. -->
+  <image class="ink" width="250" height="80" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAPoAAABQBAMAAADCRXWGAAAAMFBMVEUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABaPxwLAAAAEHRSTlMAESIzRFVmd4iZqrvM3e7/dpUBFQAABPZJREFUeNrtWE1oHGUY/mZnf7ubsD1EjJR1T/VW9+wh3YsHD5olCBVD3F5EBO1uBElomm7XoixUs/EPvNhNWxWkklViwYM4iSKtWJgaLRYEp2kpqUIZaE02+zPz+n7f/OwsJNmBfmQu8x7mJ/tlnnnf53l/viHEN998880333zzwCIeYofqcM07cAngplfgggQXYd4r9GN6MQ4Zj8Dj6PeTLY/AA/JPhFQfeIT+UhsPyoKbpc+c5p7oUCQk7Ir2YdCTnNGrm3hIuKFdkAFyfMGjOvV69IErdX4PnH2vrtJj3Q3t1eYhzpkR1dJ4FN3QHoLl+i2+6KUVeoy58SnVGaIC5Sn4DiMy5Yb2+lqCc+Dzq0YEXNAe1jO137iCBxnrWGtcJFKqEdb59oJDhopCHRdra/OpTb6dVcmyc2LDheK1pMxXc3HTmcMu5prERqzJV3O1Yu9519ScLy3zTTczgYR7Lki6N9ThW2VHTWciW/3Xxhojt/lOFX8b6UYG1vovPrykZrmiJ6wEyruoNdJrDc6as6ZYqX8RCbU5p1vYKjGii1qT0K10e+yvXvqOX/3gIeocNtntSph44kr3ZoiU7HFf7hlvAnUAPe1IDbfo8lHzYrB3F/NCztzcWKE+uAgrStOeAnEUEN+xdwLtNwuOthtVzVd7ZLJPCtndsnDKSfAiYLcVERzMP8/g5brtehQaRKxZXIWhGJS7dSCi4JsIb+CF2t4dvWB3S6foIjg4rtF4Xn7aiLAwC3D1kwm7yJ6En49IYN0+1xCrsGL99qJKfxjRsTBCy1WD6RVdRNG/kIvCnP4hOWAgzAG8hfu8r80Fr2v4eqCYBWIc/pFh3XrirH6RkiBrJKDC7iUkbnsTbTi2sp1JQUfwMuYjK4SzuvoHIQcsasf1cqRSGSsZpDwFKsANM+7iWW1ypEGFcZvsgz6TQGl5+j0wrW09QGrlSKTJwGOUzdBZbQrPogxM1kIJzrGFPyQN8Avyx8/batSKglKkgc+QBLA0mtp5A+O0rLVVwTQYAHifliIMXVDSy3k8HwOmIWEOLhkL/zXArxObkYiE4Umg66KKs1qCxir46Q7DfwTZbFbMaErTb1vg52lQYIlmBHoQqrdzglokw3qJkXNS/9ycx7YY+J+42GTtCaWNGq0t0DdFxqray0fOKPpn24Kf6eoGPVLTVjiWzIyiG4cNdKeVwXGfhJTfSzeZBMrE7omBGRaHFEoS/Z2Bu8hzBMvOsJ5fJhNAE/aXbWdFsQ7fid0KEdZMxSnXmRp1+k8BOP+qiuBkcCtQ7yTlBarocncH8ooEF4wNBlypvKvA5SQbO8mj6rmB9lfQCE5XxnboVh1kSLNv95nirxtBDJw2nwoUnDzeXoRvBKwpi11wJppvjctnqWy0jwwhbxxX11HvoO3Si39F5/LdLBs0qvxEO+1cpMINljODKBDcZ32pME3YDtiUCifQexMMw40PESSt3K/Gd8fI0fssAnC0Z8FBM5NEKicB/VvqIc/xpvv329UTqPSI0G8ACzkaA1OUKP+4U01Msjy45KJtiVPuNhsO2o2ULew+LItjXMdJxxipYveKcd6b9pnN/+u6RYGlO3v5lap+3yGBHIlre/qlsHrNkbs5Iq3u6Re6cNKBnolraY++FGJdz0q3iHfo45D1DD0M6qZn4Nhg4ZR36KTQIr755ptvvvn2cPY/6F82qFskKcsAAAAASUVORK5CYII="/>
+</svg>

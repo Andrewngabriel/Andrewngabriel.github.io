@@ -24,6 +24,25 @@
 <meta name="twitter:description" content="{{ meta_description | escape }}" />
 <meta name="twitter:image" content="{{ share_image }}" />
 <meta name="twitter:image:alt" content="{{ page.image_alt | default: site.title | escape }}" />
+<script>
+  // Hold handwriting on a background launch until the visitor can see its first frame.
+  (function () {
+    var root = document.documentElement;
+    root.style.setProperty('--signature-play', 'paused');
+    function startWhenVisible() {
+      if (document.hidden) return;
+      requestAnimationFrame(function () {
+        requestAnimationFrame(function () {
+          if (document.hidden) return;
+          root.style.removeProperty('--signature-play');
+          document.removeEventListener('visibilitychange', startWhenVisible);
+        });
+      });
+    }
+    document.addEventListener('visibilitychange', startWhenVisible);
+    startWhenVisible();
+  })();
+</script>
 <link rel="preload" href="{{ '/assets/fonts/HindVadodara-Regular-latin.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin />
 <link rel="stylesheet" href="{{ '/assets/styles.css' | relative_url }}?v={{ site.time | date: '%s' }}" />
 <link rel="icon" sizes="16x16 32x32" href="{{ '/assets/favicon.ico' | relative_url }}" />
