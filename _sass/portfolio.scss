@@ -66,20 +66,33 @@ main:focus { outline: none; }
               radial-gradient(ellipse 56% 50% at 89% 102%, currentColor, transparent 94%);
   transition: color .85s ease;
 }
-// Safari can paint the document canvas behind its floating toolbar.
-// Keep the interactive layout within the small viewport.
+// Safari samples a solid edge color for the floating toolbar.
 @media (hover: none) and (pointer: coarse) {
-  html {
-    color-scheme: dark;
-    color: oklch(0.53 0.16 var(--hue) / .52);
-    background-image: radial-gradient(ellipse 68% 64% at 50% 39svh, currentColor, transparent 90%),
-                      radial-gradient(ellipse 56% 50% at 89% 102svh, currentColor, transparent 94%);
-    background-size: 100% 100lvh;
-    background-repeat: no-repeat;
-    transition: color .85s ease;
+  html { background: transparent; color-scheme: dark; }
+  body.portfolio {
+    --toolbar-color: oklch(0.285 0.07 var(--hue));
+    background-color: var(--toolbar-color);
   }
-  body.portfolio, .portfolio-root { background: transparent; }
-  .bgwrap { display: none; }
+  body.portfolio::after, .portfolio-root::after {
+    content: "";
+    position: fixed;
+    inset: auto 0 0;
+    pointer-events: none;
+    background-color: var(--toolbar-color);
+    z-index: 55;
+  }
+  // A solid strip gives Safari a sample. Blend into it above the edge.
+  body.portfolio::after { height: 12px; bottom: -8px; }
+  .portfolio-root::after {
+    height: clamp(40px, 12svh, 128px);
+    mask-image: linear-gradient(transparent, black calc(100% - 8px));
+    z-index: 1;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    body.portfolio, body.portfolio::after, .portfolio-root::after {
+      transition: background-color .85s ease;
+    }
+  }
 }
 // Blur a small surface before scaling it up around the card.
 .ambient {
@@ -372,7 +385,7 @@ main > .brand {
   }
   main { padding: calc(var(--st) + var(--sh) + 58px) var(--pad) var(--pad); }
   main > .brand {
-    position: static; width: 100%; min-height: var(--size); margin-top: clamp(18px, calc(100svh - var(--st) - var(--sh) - 320px), min(6svh, 72px));
+    position: relative; inset: auto; width: 100%; min-height: var(--size); margin-top: clamp(18px, calc(100svh - var(--st) - var(--sh) - 320px), min(6svh, 72px));
     --size: clamp(48px, calc(100svh - var(--st) - var(--sh) - 205px), min(13svh, 144px));
   }
   .only-phone { display: inline-flex !important; align-items: center; }
