@@ -37,6 +37,7 @@
   var projectOpen = !!article;
   var opener = null;
   var closeTimer = 0;
+  var pendingSelection = null;
 
   function pad(number) { return (number < 10 ? '0' : '') + number; }
   function wrap(index) { return ((index % total) + total) % total; }
@@ -99,9 +100,22 @@
     if (distance > 4) return { transform: 'translate3d(0,-50%,-1500px) rotateX(40deg)', opacity: 0, z: 20 - distance };
     return { transform: 'translate3d(0,' + (distance * -9) + '%,' + (distance * -300) + 'px) rotateX(' + (distance * 8) + 'deg)', opacity: 1 - distance * 0.22, z: 20 - distance };
   }
+  function loadCover(index, priority) {
+    var image = plates[index].querySelector('img');
+    if (image.complete && image.naturalWidth) return image;
+    if (priority) image.fetchPriority = 'high';
+    if (!image.hasAttribute('src')) {
+      image.onload = function () { delete image.dataset.cover; };
+      image.onerror = function () { image.removeAttribute('src'); };
+      image.src = image.dataset.cover;
+    }
+    return image;
+  }
+
   function renderPlates() {
     plates.forEach(function (plate, index) {
       var distance = (index - current + total) % total;
+      if (!projectOpen && (distance <= 4 || distance === total - 1)) loadCover(index, distance === 0);
       var style = plateStyle(distance);
       plate.style.transform = style.transform;
       plate.style.opacity = style.opacity;
@@ -148,9 +162,7 @@
     openLinks.forEach(function (link) { link.setAttribute('href', item.url); });
   }
 
-  // A new selection can interrupt a transition without queuing another one.
-  function go(index) {
-    var next = wrap(index);
+  function selectProject(next) {
     if (next === current) { closePanel(); return; }
     current = next;
     closePanel();
@@ -162,6 +174,34 @@
     syncMedia();
   }
 
+  // Keep the current card visible until an uncached selection is ready.
+  function go(index) {
+    var next = wrap(index);
+    pendingSelection = null;
+    if (projectOpen || next === current) {
+      selectProject(next);
+      return;
+    }
+    var image = loadCover(next, true);
+    if (image.complete && image.naturalWidth) {
+      selectProject(next);
+      return;
+    }
+    var selection = { index: next };
+    pendingSelection = selection;
+    image.decode().then(function () {
+      if (pendingSelection !== selection) return;
+      pendingSelection = null;
+      selectProject(next);
+    }, function () {
+      if (pendingSelection === selection) pendingSelection = null;
+    });
+  }
+
+  function stepProject(direction) {
+    go((pendingSelection ? pendingSelection.index : current) + direction);
+  }
+
   // Layers: the project page and the sheets take over the screen, so the page behind goes inert.
   function lockBase(locked) {
     baseLayers.forEach(function (layer) {
@@ -170,6 +210,7 @@
   }
 
   function openSheet(name) {
+    pendingSelection = null;
     var sheet = sheets[name];
     if (!sheet || projectOpen || panel === name) return;
     closePanel();
@@ -187,6 +228,7 @@
   }
   function closePanel() {
     if (!panel) return;
+    pendingSelection = null;
     var sheet = sheets[panel];
     sheet.inert = true;
     sheet.classList.add('closing');
@@ -279,6 +321,7 @@
   }
 
   function openProject(push) {
+    pendingSelection = null;
     if (panel) closePanel();
     clearTimeout(closeTimer);
     if (!article) {
@@ -302,6 +345,7 @@
   function closeProject() {
     if (!projectOpen) return;
     projectOpen = false;
+    renderPlates();
     syncMedia();
     document.title = homeTitle;
     lockBase(false);
@@ -344,10 +388,11 @@
   }
 
   window.addEventListener('popstate', function () {
+    pendingSelection = null;
     var match = location.pathname.match(/\/work\/([^/]+)\/?$/);
     var index = match ? items.findIndex(function (item) { return item.slug === match[1]; }) : -1;
     if (index >= 0) {
-      if (index !== current) go(index);
+      if (index !== current) selectProject(index);
       if (!projectOpen) openProject(false);
     } else {
       closeProject();
@@ -361,8 +406,8 @@
     if (!target || !root.contains(target)) return;
     if (target.hasAttribute('data-open-sheet')) { openSheet(target.getAttribute('data-open-sheet')); return; }
     if (target.hasAttribute('data-close-sheet')) { closePanel(); return; }
-    if (target.hasAttribute('data-prev')) { go(current - 1); return; }
-    if (target.hasAttribute('data-next')) { go(current + 1); return; }
+    if (target.hasAttribute('data-prev')) { stepProject(-1); return; }
+    if (target.hasAttribute('data-next')) { stepProject(1); return; }
     if (!isPlainClick(event)) return;
     event.preventDefault();
     if (target.hasAttribute('data-open')) openProject(true);
@@ -381,8 +426,8 @@
     if (projectOpen || panel) return;
     var target = event.target;
     if (target && (/^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName) || target.isContentEditable)) return;
-    if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') { event.preventDefault(); go(current - 1); }
-    else if (event.key === 'ArrowRight' || event.key === 'ArrowDown') { event.preventDefault(); go(current + 1); }
+    if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') { event.preventDefault(); stepProject(-1); }
+    else if (event.key === 'ArrowRight' || event.key === 'ArrowDown') { event.preventDefault(); stepProject(1); }
   });
 
   // Wheel and swipe
@@ -392,7 +437,7 @@
     var now = Date.now();
     if (now - lastWheel < 700) return;
     lastWheel = now;
-    go(current + (event.deltaY > 0 ? 1 : -1));
+    stepProject(event.deltaY > 0 ? 1 : -1);
   }, { passive: true });
 
   var touchStart = null;
@@ -409,7 +454,7 @@
     var end = event.changedTouches[0];
     var dx = start.clientX - end.clientX;
     var dy = start.clientY - end.clientY;
-    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) go(current + (dx > 0 ? 1 : -1));
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) stepProject(dx > 0 ? 1 : -1);
   }, { passive: true });
 
   function updateClock() {

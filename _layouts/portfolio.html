@@ -60,9 +60,12 @@ theme_color: "#0a0a0c"
 
     <div class="stage" aria-hidden="true" data-stage>
       <canvas class="ambient" width="12" height="7"></canvas>
+      {%- assign previous = total | minus: 1 %}
       {%- for p in projects %}
       {%- assign d = forloop.index0 | minus: current | plus: total | modulo: total %}
-      <div class="plate{% if d == 0 %} is-front{% endif %}" data-plate><img src="{{ p.cover | relative_url }}" alt="" width="1280" height="720" decoding="async"{% if d == 0 %} fetchpriority="high"{% else %} fetchpriority="low"{% endif %}></div>
+      <div class="plate{% if d == 0 %} is-front{% endif %}" data-plate>
+        <img {% if d == 0 %}src="{{ p.cover | relative_url }}" fetchpriority="high"{% elsif page.project == nil and d <= 4 or page.project == nil and d == previous %}src="{{ p.cover | relative_url }}" fetchpriority="low"{% else %}data-cover="{{ p.cover | relative_url }}" fetchpriority="low"{% endif %} alt="" width="1280" height="720" decoding="async">
+      </div>
       {%- endfor %}
     </div>
     <a class="stage hit" href="{{ cur_url }}" tabindex="-1" aria-hidden="true" data-open></a>
