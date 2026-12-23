@@ -1,0 +1,37 @@
+{%- comment -%}
+  Project page. Rendered filled for /work/<slug>/ pages and once empty inside a <template>
+  that assets/portfolio.js fills from the project data. Optional parts are always present and
+  carry hidden when empty, so the script only toggles them.
+  Parameters: project (a _data/portfolio.yml entry, omit for the template), index (its position).
+{%- endcomment -%}
+{%- assign p = include.project -%}
+{%- assign total = site.data.portfolio | size -%}
+{%- assign next_index = include.index | default: 0 | plus: 1 | modulo: total -%}
+{%- assign next = site.data.portfolio[next_index] -%}
+{%- assign number = include.index | default: 0 | plus: 1 -%}
+<article class="proj" role="dialog" aria-modal="true" aria-label="Project page" data-project-page>
+  <div class="proj-bar">
+    <a class="txt proj-close" href="{{ '/' | relative_url }}" aria-label="Close" data-close><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" d="M3 3l10 10M13 3 3 13"/></svg></a>
+    <span data-slot="no">{% if p %}{% if number < 10 %}0{% endif %}{{ number }} / {{ total }}{% endif %}</span>
+  </div>
+  <div class="proj-in sw0" data-proj-in>
+    <div class="proj-hero" aria-hidden="true" data-slot="hero"><img data-slot="cover" alt=""{% if p %} src="{{ p.cover | relative_url }}" width="1280" height="720"{% endif %}></div>
+    <div class="proj-body">
+      <div class="proj-head">
+        {% include portfolio-brand.html item=p %}
+        <p class="proj-text" data-slot="text">{{ p.text | escape }}</p>
+      </div>
+      <dl class="proj-facts">
+        <div class="fact"><dt>Type</dt><dd data-slot="kind">{{ p.kind | escape }}</dd></div>
+        <div class="fact"><dt>With</dt><dd data-slot="credit">{{ p.credit | escape }}</dd></div>
+        <div class="fact" data-slot="stack-wrap"{% unless p.stack.size > 0 %} hidden{% endunless %}><dt>Stack</dt><dd data-slot="stack">{{ p.stack | escape }}</dd></div>
+        <div class="fact"><dt>Live</dt><dd><a class="proj-live" data-slot="live" target="_blank" rel="noopener noreferrer"{% if p.href.size > 0 %} href="{{ p.href }}"{% else %} hidden{% endif %}>Open the live product<span class="sr-only"> (opens in a new tab)</span></a><span data-slot="archived"{% if p.href.size > 0 or p == nil %} hidden{% endif %}>Archived</span></dd></div>
+      </dl>
+      <div class="proj-sections" data-slot="part-wrap"{% unless p.part.size > 0 %} hidden{% endunless %}>
+        <section class="proj-section"><h3>My part</h3><p data-slot="part">{{ p.part | escape }}</p></section>
+      </div>
+      <div class="proj-shots" data-slot="shots"{% unless p.shots %} hidden{% endunless %}>{% for shot in p.shots %}<img src="{{ shot | relative_url }}" alt="" loading="lazy" decoding="async">{% endfor %}</div>
+      <a class="nextp" data-next-project{% if p %} href="{{ '/work/' | append: next.slug | append: '/' | relative_url }}"{% endif %}><span class="nextp-label">Next project</span><span class="nextp-name" data-slot="next-name">{{ next.name | escape }}</span></a>
+    </div>
+  </div>
+</article>

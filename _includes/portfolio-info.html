@@ -1,0 +1,35 @@
+<div class="sheet sheet--info" role="dialog" aria-modal="true" aria-labelledby="profile-name" data-sheet="info" hidden>
+  <div class="sheet__bar">
+    <p class="label">Info</p>
+    <button type="button" class="txt sheet__close" aria-label="Close" data-close-sheet><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" d="M3 3l10 10M13 3 3 13"/></svg></button>
+  </div>
+  <div class="profile">
+    <figure>
+      {% include portrait.html sizes="(max-width: 760px) 40vw, 420px" %}
+      <figcaption>New York City <span data-clock></span></figcaption>
+    </figure>
+    <div class="profile__bio">
+      <h2 id="profile-name">Andrew Gabriel</h2>
+      <p class="profile__role">Software engineer</p>
+      <p class="profile__intro">I build web and mobile apps. Over the past eight years, I've worked on HBO Max, launched sites with Red Antler and built my own Shopify apps.</p>
+      <div class="profile__history">
+        {% assign companies = 'Warner Bros. Discovery|Red Antler|Discovery Inc.|Fiverr' | split: '|' %}
+        {% assign marks = 'wbd.svg|red-antler.png|discovery.webp|fiverr.svg' | split: '|' %}
+        {% assign dates = '2021 to present|2019 to 2021|2019|2014 to 2018' | split: '|' %}
+        {% for company in companies %}
+        <div><img src="{{ '/assets/logos/' | append: marks[forloop.index0] | relative_url }}" loading="lazy" alt="">{{ company }}<span>{{ dates[forloop.index0] }}</span></div>
+        {% endfor %}
+      </div>
+      <details>
+        <summary>Tools I use</summary>
+        <p>React, Next.js, Three.js, Contentful and Shopify<br>Flutter and React Native<br>Node.js, Go, PostgreSQL and AWS<br>MCP and AI agents</p>
+      </details>
+      <nav aria-label="Contact Andrew">
+        <a href="mailto:{{ site.email }}">{{ site.email }}</a>
+        <a href="{{ site.linkedin }}">LinkedIn</a>
+        <a href="{{ site.github }}">GitHub</a>
+        <a href="{{ site.twitter }}">X</a>
+      </nav>
+    </div>
+  </div>
+</div>

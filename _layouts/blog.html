@@ -7,5 +7,5 @@ layout: page
 {% for post in site.posts %}<article class="prose-section"><h2><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h2><p>{{ post.excerpt | strip_html | truncatewords: 45 }}</p></article>{% endfor %}
 {% else %}
 <p class="page-lead">There are no articles here yet. In the meantime, take a look at what I’ve been building.</p>
-<a class="button" href="{{ '/#work' | relative_url }}">Explore selected work {% include icons/arrow.html %}</a>
+<a class="button" href="{{ '/' | relative_url }}">Explore selected work {% include icons/arrow.html %}</a>
 {% endif %}

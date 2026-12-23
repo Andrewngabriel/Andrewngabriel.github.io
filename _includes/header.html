@@ -6,15 +6,15 @@
     </a>
     <div class="nav-menu" data-section-nav>
       <span class="nav-indicator" aria-hidden="true"></span>
-      <a data-section="work" href="{{ '/#work' | relative_url }}" {% if page.project %}aria-current="location"{% endif %}><span>Work</span></a>
-      <a data-section="about" href="{{ '/#about' | relative_url }}"><span>About</span></a>
-      <a data-section="open-source" href="{{ '/#open-source' | relative_url }}"><span>Open source</span></a>
+      <a data-section="work" href="{{ '/' | relative_url }}" {% if page.project %}aria-current="location"{% endif %}><span>Work</span></a>
+      <a data-section="about" href="{{ '/#info' | relative_url }}"><span>About</span></a>
+      <a data-section="open-source" href="{{ '/work/rotation-check/' | relative_url }}"><span>Open source</span></a>
     </div>
     <div class="nav-socials" aria-label="Social profiles">
       <a href="{{ site.linkedin }}" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (opens in a new tab)" title="LinkedIn"><span class="social-icon" aria-hidden="true">{% include icons/_linkedin.html %}</span></a>
       <a href="{{ site.github }}" target="_blank" rel="noopener noreferrer" aria-label="GitHub (opens in a new tab)" title="GitHub"><span class="social-icon social-icon--github" aria-hidden="true">{% include icons/_github.html %}</span></a>
       <a href="{{ site.twitter }}" target="_blank" rel="noopener noreferrer" aria-label="@{{ site.twitter_username }} on X (opens in a new tab)" title="@{{ site.twitter_username }} on X"><span class="social-icon" aria-hidden="true">{% include icons/x.html %}</span></a>
     </div>
-    <a class="nav-contact" {% if page.url == "/contact/" %}aria-current="page"{% endif %} href="{{ '/#contact' | relative_url }}">Contact {% include icons/arrow.html %}</a>
+    <a class="nav-contact" {% if page.url == "/contact/" %}aria-current="page"{% endif %} href="{{ '/contact/' | relative_url }}">Contact {% include icons/arrow.html %}</a>
   </nav>
 </header>

@@ -1,0 +1,19 @@
+[
+{%- for p in site.data.portfolio -%}
+  {
+    "slug": {{ p.slug | jsonify }},
+    "name": {{ p.name | jsonify }},
+    "kind": {{ p.kind | jsonify }},
+    "credit": {{ p.credit | jsonify }},
+    "href": {{ p.href | default: '' | jsonify }},
+    "url": {{ '/work/' | append: p.slug | append: '/' | relative_url | jsonify }},
+    "hue": {{ p.hue }},
+    "text": {{ p.text | jsonify }},
+    "stack": {{ p.stack | default: '' | jsonify }},
+    "part": {{ p.part | default: '' | jsonify }},
+    "cover": {{ p.cover | relative_url | jsonify }},
+    "video": {{ p.video | relative_url | jsonify }},
+    "shots": [{% for shot in p.shots %}{{ shot | relative_url | jsonify }}{% unless forloop.last %}, {% endunless %}{% endfor %}]
+  }{% unless forloop.last %},{% endunless %}
+{%- endfor -%}
+]
