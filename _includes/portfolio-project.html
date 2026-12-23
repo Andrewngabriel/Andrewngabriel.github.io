@@ -23,12 +23,12 @@
       </div>
       <dl class="proj-facts">
         <div class="fact"><dt>Type</dt><dd data-slot="kind">{{ p.kind | escape }}</dd></div>
-        <div class="fact"><dt>With</dt><dd data-slot="credit">{{ p.credit | escape }}</dd></div>
-        <div class="fact" data-slot="stack-wrap"{% unless p.stack.size > 0 %} hidden{% endunless %}><dt>Stack</dt><dd data-slot="stack">{{ p.stack | escape }}</dd></div>
-        <div class="fact"><dt>Live</dt><dd><a class="proj-live" data-slot="live" target="_blank" rel="noopener noreferrer"{% if p.href.size > 0 %} href="{{ p.href }}"{% else %} hidden{% endif %}>Open the live product<span class="sr-only"> (opens in a new tab)</span></a><span data-slot="archived"{% if p.href.size > 0 or p == nil %} hidden{% endif %}>Archived</span></dd></div>
+        <div class="fact"><dt data-slot="credit-label">{{ p.credit_label | default: 'Project' }}</dt><dd data-slot="credit">{{ p.credit | remove_first: 'With ' | escape }}</dd></div>
+        <div class="fact" data-slot="stack-wrap"{% unless p.stack.size > 0 %} hidden{% endunless %}><dt>Technology</dt><dd data-slot="stack">{{ p.stack | escape }}</dd></div>
+        <div class="fact"><dt>Link</dt><dd><a class="proj-live" data-slot="live" target="_blank" rel="noopener noreferrer"{% if p.href.size > 0 %} href="{{ p.href }}"{% else %} hidden{% endif %}><span data-slot="link-label">{{ p.link_label | default: 'Visit site' }}</span><span class="sr-only"> (opens in a new tab)</span></a><span data-slot="archived"{% if p.href.size > 0 or p == nil %} hidden{% endif %}>Archived</span></dd></div>
       </dl>
       <div class="proj-sections" data-slot="part-wrap"{% unless p.part.size > 0 %} hidden{% endunless %}>
-        <section class="proj-section"><h3>My part</h3><p data-slot="part">{{ p.part | escape }}</p></section>
+        <section class="proj-section"><h3>My contribution</h3><p data-slot="part">{{ p.part | escape }}</p></section>
       </div>
       <div class="proj-shots" data-slot="shots"{% unless p.shots %} hidden{% endunless %}>{% for shot in p.shots %}<img src="{{ shot | relative_url }}" alt="" loading="lazy" decoding="async">{% endfor %}</div>
       <a class="nextp" data-next-project{% if p %} href="{{ '/work/' | append: next.slug | append: '/' | relative_url }}"{% endif %}><span class="nextp-label">Next project</span><span class="nextp-name" data-slot="next-name">{{ next.name | escape }}</span></a>

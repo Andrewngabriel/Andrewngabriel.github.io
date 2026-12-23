@@ -10,7 +10,6 @@ theme_color: "#0a0a0c"
 {%- assign cur_url = '/work/' | append: cur.slug | append: '/' | relative_url -%}
 {%- assign number = current | plus: 1 -%}
 {%- assign home_page = site.pages | where: 'path', 'index.html' | first -%}
-{%- assign number_words = 'zero,one,two,three,four,five,six,seven,eight,nine,ten,eleven,twelve,thirteen,fourteen,fifteen,sixteen,seventeen,eighteen,nineteen,twenty' | split: ',' -%}
 {%- capture portfolio_json -%}{%- include portfolio-data.html -%}{%- endcapture -%}
 <!DOCTYPE html>
 <html lang="en">
@@ -38,10 +37,7 @@ theme_color: "#0a0a0c"
 <body class="portfolio">
 <a class="skip-link" href="#main">Skip to content</a>
 <div class="portfolio-root" data-portfolio data-base="{{ '/' | relative_url }}" data-site-title="{{ site.title | escape }}" data-home-title="{{ home_page.title | append: ' | ' | append: site.title | escape }}" data-current="{{ current }}"{% if page.project %} data-project-open="true"{% endif %} style="--hue: {{ cur.hue }}">
-  <div class="bgwrap" aria-hidden="true">
-    <div class="bg" data-bg style="--hue: {{ cur.hue }}; opacity: 1"></div>
-    <div class="bg" data-bg style="--hue: {{ cur.hue }}; opacity: 0"></div>
-  </div>
+  <div class="bgwrap" aria-hidden="true"></div>
 
   <header class="top" data-base-layer>
     <a class="top__home" href="{{ '/' | relative_url }}" aria-label="Andrew Gabriel, home" data-home>{% include portfolio-signature.svg %}</a>
@@ -63,6 +59,7 @@ theme_color: "#0a0a0c"
     </aside>
 
     <div class="stage" aria-hidden="true" data-stage>
+      <canvas class="ambient" width="12" height="7"></canvas>
       {%- for p in projects %}
       {%- assign d = forloop.index0 | minus: current | plus: total | modulo: total %}
       <div class="plate{% if d == 0 %} is-front{% endif %}" data-plate><img src="{{ p.cover | relative_url }}" alt="" width="1280" height="720" decoding="async"{% if d == 0 %} fetchpriority="high"{% else %} fetchpriority="low"{% endif %}></div>
@@ -89,12 +86,17 @@ theme_color: "#0a0a0c"
 
   <div class="sheet sheet--index" role="dialog" aria-modal="true" aria-label="Project index" data-sheet="index" hidden>
     <div class="sheet__bar">
-      <p class="label">Index, {{ number_words[total] | default: total }} projects</p>
+      <p class="label">Project index <span class="index-total">{{ total }}</span></p>
       <button type="button" class="txt sheet__close" aria-label="Close" data-close-sheet><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" d="M3 3l10 10M13 3 3 13"/></svg></button>
     </div>
     <div class="index-list">
       {%- for p in projects %}
-      <a class="row" href="{{ '/work/' | append: p.slug | append: '/' | relative_url }}" data-index-row="{{ forloop.index0 }}"><span class="row__no">{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</span><span class="row__name">{{ p.name | escape }}</span></a>
+      <a class="row" href="{{ '/work/' | append: p.slug | append: '/' | relative_url }}" data-index-row="{{ forloop.index0 }}">
+        <img src="{{ p.cover | relative_url }}" alt="" width="1280" height="720" decoding="async" loading="lazy">
+        <span class="row__no">{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</span>
+        <span class="row__name">{{ p.name | escape }}</span>
+        <span class="row__kind">{{ p.kind | escape }}</span>
+      </a>
       {%- endfor %}
     </div>
   </div>

@@ -12,9 +12,11 @@
   var homeTitle = root.dataset.homeTitle || document.title;
   var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-  var backgrounds = Array.from(root.querySelectorAll('[data-bg]'));
+  var light = root.querySelector('.ambient').getContext('2d');
+  var lightTimer;
   var plates = Array.from(root.querySelectorAll('[data-plate]'));
   var railItems = Array.from(root.querySelectorAll('[data-rail-item]'));
+  var indexRows = Array.from(root.querySelectorAll('[data-index-row]'));
   var brand = root.querySelector('main [data-brand]');
   var openLinks = Array.from(root.querySelectorAll('[data-open]'));
   var baseLayers = Array.from(root.querySelectorAll('[data-base-layer]'));
@@ -31,7 +33,6 @@
   var main = root.querySelector('#main');
 
   var current = Number(root.dataset.current) || 0;
-  var slot = 0;
   var panel = null;
   var projectOpen = !!article;
   var opener = null;
@@ -41,14 +42,13 @@
   function wrap(index) { return ((index % total) + total) % total; }
   function isPlainClick(event) { return event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey; }
 
-  // Video: only the front card and the open project page ever hold a video.
+  // Keep the outgoing frame still until its card has cleared the stack.
   function play(video) {
     if (reducedMotion.matches) return;
     var promise = video.play();
     if (promise && promise.catch) promise.catch(function () {});
   }
   function makeVideo(item) {
-    if (reducedMotion.matches) return null;
     var video = document.createElement('video');
     video.className = 'pv';
     video.muted = true;
@@ -59,22 +59,43 @@
     video.setAttribute('playsinline', '');
     video.preload = 'auto';
     video.poster = item.cover;
+    video.addEventListener('playing', function () {
+      video.classList.add('is-playing');
+    }, { once: true });
     video.src = item.video;
-    play(video);
     return video;
   }
-  function setVideos(paused) {
-    root.querySelectorAll('video.pv').forEach(function (video) {
-      if (paused) video.pause(); else play(video);
-    });
+
+  // Blend samples over time to soften abrupt changes in the footage.
+  function sampleLight() {
+    var plate = plates[current];
+    var video = plate.querySelector('video');
+    var source = video && video.readyState >= 2 ? video : plate.querySelector('img');
+    if (source === video || source.naturalWidth) {
+      light.globalAlpha = .24;
+      light.drawImage(source, 0, 0, light.canvas.width, light.canvas.height);
+    }
+    if (video && !video.paused) lightTimer = setTimeout(sampleLight, 100);
   }
-  document.addEventListener('visibilitychange', function () { setVideos(document.hidden); });
-  if (reducedMotion.addEventListener) reducedMotion.addEventListener('change', function () { setVideos(reducedMotion.matches); });
+
+  function syncMedia() {
+    clearTimeout(lightTimer);
+    var active = !document.hidden && !panel && !reducedMotion.matches;
+    var surface = projectOpen ? article.querySelector('[data-slot="hero"]') : plates[current];
+    if (active && !surface.querySelector('video')) surface.appendChild(makeVideo(items[current]));
+    root.querySelectorAll('video.pv').forEach(function (video) {
+      if (active && video.parentElement === surface) play(video);
+      else video.pause();
+    });
+    if (active && !projectOpen && light) sampleLight();
+  }
+  document.addEventListener('visibilitychange', syncMedia);
+  if (reducedMotion.addEventListener) reducedMotion.addEventListener('change', syncMedia);
 
   // Cards: the front card faces forward, the rest recede in a stack.
   function plateStyle(distance) {
     if (distance === 0) return { transform: 'translate3d(0,0,0) rotateX(0deg)', opacity: 1, z: 20 };
-    if (distance === total - 1) return { transform: 'translate3d(0,18%,120px) rotateX(-96deg)', opacity: 0, z: 20 };
+    if (distance === total - 1) return { transform: 'translate3d(0,18%,120px) rotateX(-96deg)', opacity: 0, z: 21 };
     if (distance > 4) return { transform: 'translate3d(0,-50%,-1500px) rotateX(40deg)', opacity: 0, z: 20 - distance };
     return { transform: 'translate3d(0,' + (distance * -9) + '%,' + (distance * -300) + 'px) rotateX(' + (distance * 8) + 'deg)', opacity: 1 - distance * 0.22, z: 20 - distance };
   }
@@ -85,15 +106,18 @@
       plate.style.transform = style.transform;
       plate.style.opacity = style.opacity;
       plate.style.zIndex = style.z;
+      plate.classList.toggle('is-receding', distance === 1 && plate.classList.contains('is-front'));
+      plate.classList.toggle('is-leaving', distance === total - 1);
       plate.classList.toggle('is-front', distance === 0);
       var video = plate.querySelector('video');
+      if (!video) return;
       if (distance === 0) {
-        if (!video) {
-          video = makeVideo(items[index]);
-          if (video) plate.appendChild(video);
-        }
-      } else if (video) {
-        video.remove();
+        clearTimeout(video.releaseTimer);
+        video.releaseTimer = null;
+      } else if (!video.releaseTimer) {
+        video.pause();
+        if (reducedMotion.matches) video.remove();
+        else video.releaseTimer = setTimeout(function () { video.remove(); }, 560);
       }
     });
   }
@@ -112,7 +136,10 @@
     renderPlates();
     railItems.forEach(function (link, index) {
       link.classList.toggle('is-current', index === current);
-      if (index === current) link.setAttribute('aria-current', 'true'); else link.removeAttribute('aria-current');
+      [link, indexRows[index]].forEach(function (entry) {
+        if (index === current) entry.setAttribute('aria-current', 'true');
+        else entry.removeAttribute('aria-current');
+      });
     });
     countElement.textContent = pad(current + 1);
     kindElement.textContent = item.kind;
@@ -121,14 +148,10 @@
     openLinks.forEach(function (link) { link.setAttribute('href', item.url); });
   }
 
-  // Move to a project. The two background layers crossfade between hues.
+  // A new selection can interrupt a transition without queuing another one.
   function go(index) {
     var next = wrap(index);
-    var incoming = 1 - slot;
-    backgrounds[incoming].style.setProperty('--hue', items[next].hue);
-    backgrounds[incoming].style.opacity = '1';
-    backgrounds[slot].style.opacity = '0';
-    slot = incoming;
+    if (next === current) { closePanel(); return; }
     current = next;
     closePanel();
     render();
@@ -136,6 +159,7 @@
       fillProject();
       syncProjectChrome();
     }
+    syncMedia();
   }
 
   // Layers: the project page and the sheets take over the screen, so the page behind goes inert.
@@ -147,23 +171,39 @@
 
   function openSheet(name) {
     var sheet = sheets[name];
-    if (!sheet || projectOpen) return;
+    if (!sheet || projectOpen || panel === name) return;
     closePanel();
     opener = document.activeElement;
+    sheet.classList.remove('closing');
+    sheet.inert = false;
     sheet.hidden = false;
     sheet.scrollTop = 0;
     panel = name;
     lockBase(true);
+    syncMedia();
     if (name === 'info') updateClock();
     var close = sheet.querySelector('[data-close-sheet]');
-    if (close) close.focus();
+    if (close) close.focus({ preventScroll: true });
   }
   function closePanel() {
     if (!panel) return;
-    sheets[panel].hidden = true;
+    var sheet = sheets[panel];
+    sheet.inert = true;
+    sheet.classList.add('closing');
+    function finish() {
+      if (!sheet.classList.contains('closing')) return;
+      sheet.hidden = true;
+      sheet.classList.remove('closing');
+    }
+    var exit = sheet.getAnimations().find(function (animation) {
+      return animation.animationName === 'closep';
+    });
+    if (exit) exit.finished.then(finish, finish);
+    else finish();
     panel = null;
+    syncMedia();
     lockBase(false);
-    if (opener && opener.focus) opener.focus();
+    if (opener && opener.focus) opener.focus({ preventScroll: true });
     opener = null;
   }
 
@@ -181,12 +221,14 @@
     setBrand(article.querySelector('[data-brand]'), item);
     slotOf('text').textContent = item.text;
     slotOf('kind').textContent = item.kind;
-    slotOf('credit').textContent = item.credit;
+    slotOf('credit-label').textContent = item.creditLabel;
+    slotOf('credit').textContent = item.credit.replace(/^With /, '');
     slotOf('stack').textContent = item.stack;
     slotOf('stack-wrap').hidden = !item.stack;
     var live = slotOf('live');
     var archived = slotOf('archived');
     if (item.href) {
+      slotOf('link-label').textContent = item.linkLabel;
       live.setAttribute('href', item.href);
       live.hidden = false;
       archived.hidden = true;
@@ -216,8 +258,6 @@
     var hero = slotOf('hero');
     var video = hero.querySelector('video');
     if (video) video.remove();
-    var heroVideo = makeVideo(item);
-    if (heroVideo) hero.appendChild(heroVideo);
   }
 
   function syncProjectChrome() {
@@ -252,6 +292,7 @@
     article.scrollTop = 0;
     projectOpen = true;
     fillProject();
+    syncMedia();
     lockBase(true);
     document.title = items[current].name + ' | ' + siteTitle;
     if (push) history.pushState({ portfolio: 'project' }, '', items[current].url);
@@ -261,6 +302,7 @@
   function closeProject() {
     if (!projectOpen) return;
     projectOpen = false;
+    syncMedia();
     document.title = homeTitle;
     lockBase(false);
     var finished = article;
@@ -270,7 +312,7 @@
       finished.classList.remove('closing');
       var video = finished.querySelector('video');
       if (video) video.remove();
-      if (opener && opener.focus) opener.focus();
+      if (opener && opener.focus) opener.focus({ preventScroll: true });
       else if (main) main.focus({ preventScroll: true });
       opener = null;
     }
@@ -355,13 +397,19 @@
 
   var touchStart = null;
   root.addEventListener('touchstart', function (event) {
-    if (event.touches && event.touches[0]) touchStart = event.touches[0].clientY;
+    touchStart = !panel && !projectOpen && event.touches.length === 1 ? event.touches[0] : null;
+  }, { passive: true });
+  root.addEventListener('touchcancel', function () {
+    touchStart = null;
   }, { passive: true });
   root.addEventListener('touchend', function (event) {
-    if (panel || projectOpen || touchStart === null || !event.changedTouches || !event.changedTouches[0]) return;
-    var distance = touchStart - event.changedTouches[0].clientY;
+    var start = touchStart;
     touchStart = null;
-    if (Math.abs(distance) > 40) go(current + (distance > 0 ? 1 : -1));
+    if (!start || panel || projectOpen || event.touches.length) return;
+    var end = event.changedTouches[0];
+    var dx = start.clientX - end.clientX;
+    var dy = start.clientY - end.clientY;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) go(current + (dx > 0 ? 1 : -1));
   }, { passive: true });
 
   function updateClock() {
@@ -379,6 +427,7 @@
     article.querySelector('[data-close]').focus({ preventScroll: true });
   }
   render();
+  syncMedia();
   updateClock();
   setInterval(updateClock, 30000);
   requestAnimationFrame(function () {

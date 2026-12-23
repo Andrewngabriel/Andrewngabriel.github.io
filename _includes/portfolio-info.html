@@ -23,7 +23,20 @@
       </div>
       <details>
         <summary>Tools I use</summary>
-        <p>React, Next.js, Three.js, Contentful and Shopify<br>Flutter and React Native<br>Node.js, Go, PostgreSQL and AWS<br>MCP and AI agents</p>
+        <div class="toolkit" role="radiogroup" aria-label="Tool category">
+          {% for group in site.data.toolkit %}
+          <input class="sr-only" type="radio" name="tool-category" id="tools-{{ forloop.index }}" {% if forloop.first %}checked{% endif %}>
+          <label for="tools-{{ forloop.index }}">{{ group.name | escape }}</label>
+          <ul aria-label="{{ group.name | escape }}">
+            {% for tool in group.tools %}
+            <li>
+              <img src="{{ '/assets/portfolio/tools/' | append: tool[1] | append: '.svg' | relative_url }}" alt="" loading="lazy" width="24" height="24">
+              {{ tool[0] | escape }}
+            </li>
+            {% endfor %}
+          </ul>
+          {% endfor %}
+        </div>
       </details>
       <nav aria-label="Contact Andrew">
         <a href="mailto:{{ site.email }}">{{ site.email }}</a>

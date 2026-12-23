@@ -19,76 +19,103 @@
 - slug: archer
   logo: /assets/logos/archer.svg
   name: Archer
-  kind: Website
-  credit: With Red Antler
+  kind: "Website"
+  credit: "With Red Antler"
+  credit_label: Agency
+  link_label: View case study
   href: "https://www.redantler.com/work/archer"
   hue: 50
-  text: "Frontend features for the Archer website. The brand artwork is from Red Antler's Archer case study."
+  text: "Archer's website introduces Maker, an electric aircraft designed for short trips across cities. Red Antler created the brand and the artwork for the site."
   stack: ""
-  part: "Frontend features, with Red Antler."
+  part: "I built front-end features for the Archer website as part of the Red Antler team."
   cover: /assets/portfolio/covers/archer.webp
   video: /assets/portfolio/videos/archer.mp4
 
 - slug: google-fiber
   logo: /assets/logos/google-fiber.webp
   name: Google Fiber
-  kind: Ad engine
-  credit: With Red Antler
+  kind: "Animation engine"
+  credit: "With Red Antler"
+  credit_label: Agency
+  link_label: View case study
   href: "https://www.redantler.com/work/google-fiber"
   hue: 258
-  text: "The animation engine for Google Fiber campaign ads. Red Antler created the campaign."
+  text: "Red Antler used animated ads to introduce Google Fiber to readers on sites including The New York Times."
   stack: ""
-  part: "Engineering on the animation engine."
+  part: "I helped build the engine that animated the campaign ads across publisher sites."
   cover: /assets/portfolio/covers/google-fiber.webp
   video: /assets/portfolio/videos/google-fiber.mp4
+
+- slug: anagram-capital
+  logo: /assets/portfolio/logos/anagram-capital.svg
+  name: Anagram Capital
+  kind: "Web app"
+  credit: "Full-stack engineer"
+  credit_label: Role
+  link_label: Visit Anagram Capital
+  href: "https://www.anagramcapital.com/"
+  hue: 168
+  text: "Anagram Capital gives investors a dashboard where they can review investment opportunities."
+  stack: "AWS, Auth0"
+  part: "I worked directly with the founders and product teams to build the investor interface and back end. I also set up the AWS infrastructure and integrated Auth0 for sign-in."
+  cover: /assets/portfolio/covers/anagram-capital.webp
+  video: /assets/portfolio/videos/anagram-capital.mp4
 
 - slug: exo
   logo: /assets/logos/exo.svg
   name: Exo
-  kind: Three.js site
-  credit: With OddCommon
+  kind: "Website"
+  credit: "With OddCommon"
+  credit_label: Agency
+  link_label: Visit Exo
   href: "https://www.exo.inc/"
   hue: 215
-  text: "Frontend development, Three.js and Contentful for the Exo site, working with OddCommon."
+  text: "Exo's website pairs interactive 3D views of its handheld ultrasound device with images of the companion app."
   stack: "Three.js, Contentful"
-  part: "Frontend development with OddCommon."
+  part: "I built front-end features with OddCommon, integrated the 3D assets with Three.js and connected the site to Contentful."
   cover: /assets/portfolio/covers/exo.webp
   video: /assets/portfolio/videos/exo.mp4
 
 - slug: jot
   logo: /assets/logos/jot.png
   name: Jot
-  kind: Shopify store
-  credit: With Red Antler
+  kind: "Online store"
+  credit: "With Red Antler"
+  credit_label: Agency
+  link_label: View case study
   href: "https://www.redantler.com/work/jot"
   hue: 75
-  text: "The first Shopify store for the brand, including the scroll-driven coffee pour. Artwork by Red Antler."
-  stack: Shopify
-  part: "The first Shopify store and the scroll-driven coffee pour, with Red Antler."
+  text: "Jot sells concentrated coffee. On the original homepage, scrolling down poured a cup of coffee on screen."
+  stack: "Shopify"
+  part: "I helped build Jot's first Shopify store and the scroll animation for the coffee pour."
   cover: /assets/portfolio/covers/jot.webp
   video: /assets/portfolio/videos/jot.mp4
 
 - slug: housebar
   logo: /assets/portfolio/logos/housebar.png
   name: Housebar
-  kind: Mobile app
-  credit: "Design by SavoirFaire, with Rekall"
+  kind: "Mobile app"
+  credit: "SavoirFaire and Rekall"
+  credit_label: Partners
+  link_label: Visit SavoirFaire
   href: "https://www.savoirfaire.nyc/"
   hue: 58
-  text: "A mobile app that let people browse cocktail recipes, follow along with videos and order ingredients for delivery. SavoirFaire designed the iOS experience with technology partner Rekall."
-  stack: ""
-  part: ""
+  text: "Housebar let people browse cocktail recipes, follow step-by-step videos and order ingredients for delivery. The app launched on both iOS and Android."
+  stack: "Flutter, iOS, Android, Bedrock (Rekall)"
+  part: "I helped build the Flutter app from SavoirFaire's designs. I also worked on Housebar's marketing site and the backend that powered the app. We built the backend with Bedrock, an open-source framework developed by Rekall."
   cover: /assets/portfolio/covers/housebar.webp
   video: /assets/portfolio/videos/housebar.mp4
 
 - slug: playerx
-  logo: /assets/portfolio/logos/playerx.png
+  logo: /assets/portfolio/logos/playerx.svg
   name: PlayerX
-  kind: Fantasy esports
-  credit: Product team
+  kind: "Web app"
+  credit: "Product team"
+  credit_label: Role
+  link_label: Visit PlayerX
   href: "https://playerx.gg/"
   hue: 290
-  text: "A fantasy esports platform where fans can build rosters, watch live matches and track player stats as the action unfolds."
+  text: "PlayerX lets fantasy esports fans build a roster, watch live matches and follow player stats as the action unfolds."
   stack: ""
   part: ""
   cover: /assets/portfolio/covers/playerx.webp
@@ -97,38 +124,42 @@
 - slug: franks-sports-shop
   logo: /assets/portfolio/logos/franks.webp
   name: "Frank's Sports Shop"
-  kind: Online store
-  credit: Client, ongoing
+  kind: "Online store"
+  credit: "Ongoing client"
+  credit_label: Relationship
+  link_label: Visit store
   href: "https://frankssports.com/"
   hue: 25
-  text: "I continue to work on the online store for Frank's Sports Shop, a sporting goods retailer in the Bronx. The site serves individual shoppers and entire teams, bringing equipment, footwear and workwear together with custom uniforms and embroidery services."
+  text: "Frank's Sports Shop equips athletes and teams in the Bronx. Its online store brings together sporting goods, footwear and workwear, along with custom uniforms and embroidery."
   stack: ""
-  part: "Ongoing work on the online store."
+  part: "I work with Frank's on updates to the store for individual shoppers and team buyers."
   cover: /assets/portfolio/covers/franks-sports-shop.webp
   video: /assets/portfolio/videos/franks-sports-shop.mp4
 
 - slug: auto-journal
   logo: /assets/projects/auto-journal-icon.jpg
   name: Auto Journal
-  kind: "Flutter, iOS"
-  credit: Built alone
+  kind: "Mobile app"
+  credit: "Solo project"
+  link_label: View on App Store
   href: "https://apps.apple.com/us/app/id1672878369"
   hue: 195
-  text: "A Flutter dashcam and trip logger for iOS."
+  text: "Auto Journal turns an iPhone into a dashcam and trip log. Drivers can record a drive, see the route on a map and revisit past trips."
   stack: "Flutter, iOS"
-  part: "Built and shipped alone."
+  part: "I built the drive recorder and route history in Flutter and released the app on iOS."
   cover: /assets/portfolio/covers/auto-journal.webp
   video: /assets/portfolio/videos/auto-journal.mp4
 
 - slug: gratis
   name: Gratis
-  kind: Shopify app
-  credit: Built alone
+  kind: "Shopify app"
+  credit: "Solo project"
+  link_label: View on Shopify App Store
   href: "https://apps.shopify.com/gratis"
   hue: 45
-  text: "Gratis lets Shopify merchants offer a free gift when a cart reaches a spending threshold. Shoppers can see how close they are to qualifying. Once they do, Gratis adds the gift automatically."
-  stack: Shopify app
-  part: "Built and shipped alone."
+  text: "Gratis shows shoppers how much more they need to spend to earn a free gift. When they reach the target, the gift appears in their cart automatically."
+  stack: ""
+  part: "I built the spending rules and cart progress indicator, along with the logic that adds the gift."
   cover: /assets/portfolio/covers/gratis.webp
   video: /assets/portfolio/videos/gratis.mp4
   shots:
@@ -138,86 +169,92 @@
 
 - slug: pachi-money
   name: Pachi Money
-  kind: Next.js app
-  credit: "Built alone, archived"
+  kind: "Web app"
+  credit: "Solo project"
   href: ""
   hue: 155
-  text: "A web app for dividend investors to track holdings and project income."
-  stack: Next.js
-  part: "Built alone."
+  text: "Pachi Money helped dividend investors track their holdings, follow market prices and estimate future income."
+  stack: "Next.js"
+  part: "I built the portfolio analysis and dividend projections in Next.js."
   cover: /assets/portfolio/covers/pachi-money.webp
   video: /assets/portfolio/videos/pachi-money.mp4
 
 - slug: colorway
   name: Colorway
-  kind: Shopify app
-  credit: Built alone
+  kind: "Shopify app"
+  credit: "Solo project"
+  link_label: View on Shopify App Store
   href: "https://apps.shopify.com/colorway"
   hue: 92
-  text: "Colorway is for Shopify stores that list each color as a separate product. Merchants can review suggested matches and group products. Shoppers can switch colors with a swatch instead of searching the catalog again."
-  stack: Shopify app
-  part: "Built and shipped alone."
+  text: "Colorway connects products that a store lists separately for each color. Shoppers can switch colors with a swatch without going back to the catalog."
+  stack: ""
+  part: "I built the matching and review tools merchants use to group products, along with the storefront swatches."
   cover: /assets/portfolio/covers/colorway.webp
   video: /assets/portfolio/videos/colorway.mp4
 
 - slug: shiprules
   name: ShipRules
-  kind: Shopify app
-  credit: Built alone
+  kind: "Shopify app"
+  credit: "Solo project"
+  link_label: View on Shopify App Store
   href: "https://apps.shopify.com/shiprules-3"
   hue: 284
-  text: "ShipRules helps Shopify merchants spot orders that can ship together. Teams can set rules, review potential matches before fulfillment and check the history of each merge."
-  stack: Shopify app
-  part: "Built and shipped alone."
+  text: "ShipRules helps fulfillment teams spot orders they can ship together. Staff can review matches before packing and look up past merges."
+  stack: ""
+  part: "I built the order matching rules, review screen and merge history."
   cover: /assets/portfolio/covers/shiprules.webp
   video: /assets/portfolio/videos/shiprules.mp4
 
 - slug: egy-fm
   logo: /assets/projects/egyfm-icon.jpg
   name: Egy FM
-  kind: Flutter app
-  credit: Built alone
+  kind: "Mobile app"
+  credit: "Solo project"
+  link_label: View on App Store
   href: "https://apps.apple.com/gr/app/id1499210256"
   hue: 270
-  text: "A radio app for listening to Egyptian stations."
+  text: "Egy FM streams live Egyptian radio so listeners can tune in to their favorite stations from anywhere."
   stack: "Flutter, iOS, Android"
-  part: "Built and shipped alone."
+  part: "I built and released the Flutter app for iOS and Android."
   cover: /assets/portfolio/covers/egy-fm.webp
   video: /assets/portfolio/videos/egy-fm.mp4
 
 - slug: afterglow
   name: Afterglow
-  kind: Shopify app
-  credit: Built alone
+  kind: "Shopify app"
+  credit: "Solo project"
+  link_label: View on Shopify App Store
   href: "https://apps.shopify.com/afterglow"
   hue: 8
-  text: "Afterglow helps Shopify merchants learn from customers right after checkout. They can add a survey to the Thank You page, review responses and offer a referral link while the purchase is still fresh."
-  stack: Shopify app
-  part: "Built and shipped alone."
+  text: "Afterglow lets merchants ask customers a question right after checkout and share a referral link on the thank-you page."
+  stack: ""
+  part: "I built the survey and referral features and the dashboard where merchants review responses."
   cover: /assets/portfolio/covers/afterglow.webp
   video: /assets/portfolio/videos/afterglow.mp4
 
 - slug: inkslip
   name: Inkslip
-  kind: Shopify app
-  credit: Built alone
+  kind: "Shopify app"
+  credit: "Solo project"
+  link_label: View on Shopify App Store
   href: "https://apps.shopify.com/inkslip"
   hue: 245
-  text: "Inkslip lets Shopify merchants prepare quotes, invoices and packing slips from order details. They can customize the documents and print a batch by date instead of opening orders one at a time."
-  stack: Shopify app
-  part: "Built and shipped alone."
+  text: "Inkslip turns order details into quotes, invoices and packing slips. Merchants can customize each document and print orders in batches by date."
+  stack: ""
+  part: "I built the document templates, customization tools and batch printing workflow."
   cover: /assets/portfolio/covers/inkslip.webp
   video: /assets/portfolio/videos/inkslip.mp4
 
 - slug: rotation-check
   logo: /assets/portfolio/logos/rotation-check.svg
   name: rotation_check
-  kind: Flutter package
-  credit: Open source
+  kind: "Developer library"
+  credit: "Open source"
+  link_label: View on pub.dev
   href: "https://pub.dev/packages/rotation_check"
   hue: 276
-  text: "A Flutter package that checks the Android auto-rotate setting."
-  stack: "Flutter, Android, pub.dev"
-  part: "Published as open source."
+  text: "The rotation_check package lets Flutter apps check whether a user has enabled automatic screen rotation on Android."
+  stack: "Flutter, Android"
+  part: "I published the package on pub.dev so other Flutter developers can use it."
   cover: /assets/portfolio/covers/rotation-check.webp
   video: /assets/portfolio/videos/rotation-check.mp4

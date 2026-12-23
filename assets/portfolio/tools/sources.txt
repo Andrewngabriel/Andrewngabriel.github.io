@@ -1,0 +1,8 @@
+Devicon (https://github.com/devicons/devicon, see devicon.txt) supplies the default icons.
+
+Lobe Icons (https://github.com/lobehub/lobe-icons, see lobe.txt) supplies LangGraph, LangChain, Amazon Bedrock, OpenAI, Claude, GitHub Copilot and MCP.
+
+SVG Logos (https://github.com/gilbarbara/logos) supplies Appium, AWS, AWS EKS, Contentful, Deno, Go and Shopify. Brand marks belong to their respective owners.
+
+SQL uses a generic database symbol.
+The AWS lettering uses white for contrast on dark backgrounds.

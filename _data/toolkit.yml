@@ -1,0 +1,56 @@
+- name: Languages
+  tools:
+    Python: python
+    TypeScript: typescript
+    JavaScript: javascript
+    Go: go
+    Java: java
+    Ruby: ruby
+    Dart: dart
+    Swift: swift
+    Objective-C: objectivec
+    "C#": csharp
+    PHP: php
+    SQL: sql
+
+- name: Web & apps
+  tools:
+    React: react
+    Next.js: nextjs
+    Angular: angular
+    Node.js: nodejs
+    Deno: deno
+    Three.js: threejs
+    Flutter: flutter
+    React Native: react
+    Contentful: contentful
+    Shopify: shopify
+
+- name: Cloud & QA
+  tools:
+    AWS: aws
+    AWS EKS: aws-eks
+    Docker: docker
+    Kubernetes: kubernetes
+    Terraform: terraform
+    Jenkins: jenkins
+    GitHub Actions: githubactions
+    Selenium: selenium
+    Appium: appium
+    BrowserStack: browserstack
+
+- name: Data
+  tools:
+    PostgreSQL: postgresql
+    MongoDB: mongodb
+    MySQL: mysql
+
+- name: AI
+  tools:
+    LangGraph: langgraph
+    LangChain: langchain
+    Amazon Bedrock: bedrock
+    OpenAI: openai
+    Claude: claude
+    GitHub Copilot: githubcopilot
+    MCP: mcp
