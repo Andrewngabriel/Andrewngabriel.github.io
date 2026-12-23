@@ -66,6 +66,21 @@ main:focus { outline: none; }
               radial-gradient(ellipse 56% 50% at 89% 102%, currentColor, transparent 94%);
   transition: color .85s ease;
 }
+// Safari can paint the document canvas behind its floating toolbar.
+// Keep the interactive layout within the small viewport.
+@media (hover: none) and (pointer: coarse) {
+  html {
+    color-scheme: dark;
+    color: oklch(0.53 0.16 var(--hue) / .52);
+    background-image: radial-gradient(ellipse 68% 64% at 50% 39svh, currentColor, transparent 90%),
+                      radial-gradient(ellipse 56% 50% at 89% 102svh, currentColor, transparent 94%);
+    background-size: 100% 100lvh;
+    background-repeat: no-repeat;
+    transition: color .85s ease;
+  }
+  body.portfolio, .portfolio-root { background: transparent; }
+  .bgwrap { display: none; }
+}
 // Blur a small surface before scaling it up around the card.
 .ambient {
   position: absolute; left: 45%; top: 45%; width: 10%; height: 10%;
@@ -336,7 +351,7 @@ main > .brand {
   .sw1 .proj-body { animation-name: bodyin2; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .plate, .plate.is-front, .plate.is-leaving, .plate .pv, .bgwrap, .tick { transition: none; }
+  html, .plate, .plate.is-front, .plate.is-leaving, .plate .pv, .bgwrap, .tick { transition: none; }
   .ambient { display: none; }
 }
 

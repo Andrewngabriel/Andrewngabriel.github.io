@@ -12,7 +12,7 @@ theme_color: "#0a0a0c"
 {%- assign home_page = site.pages | where: 'path', 'index.html' | first -%}
 {%- capture portfolio_json -%}{%- include portfolio-data.html -%}{%- endcapture -%}
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" style="--hue: {{ cur.hue }}">
 <head>
   {%- include head.html %}
   <script>document.documentElement.classList.add('js');</script>
@@ -36,7 +36,7 @@ theme_color: "#0a0a0c"
 </head>
 <body class="portfolio">
 <a class="skip-link" href="#main">Skip to content</a>
-<div class="portfolio-root" data-portfolio data-base="{{ '/' | relative_url }}" data-site-title="{{ site.title | escape }}" data-home-title="{{ home_page.title | append: ' | ' | append: site.title | escape }}" data-current="{{ current }}"{% if page.project %} data-project-open="true"{% endif %} style="--hue: {{ cur.hue }}">
+<div class="portfolio-root" data-portfolio data-base="{{ '/' | relative_url }}" data-site-title="{{ site.title | escape }}" data-home-title="{{ home_page.title | append: ' | ' | append: site.title | escape }}" data-current="{{ current }}"{% if page.project %} data-project-open="true"{% endif %}>
   <div class="bgwrap" aria-hidden="true"></div>
 
   <header class="top" data-base-layer>

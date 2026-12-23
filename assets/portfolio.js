@@ -146,7 +146,7 @@
 
   function render() {
     var item = items[current];
-    root.style.setProperty('--hue', item.hue);
+    document.documentElement.style.setProperty('--hue', item.hue);
     renderPlates();
     railItems.forEach(function (link, index) {
       link.classList.toggle('is-current', index === current);
