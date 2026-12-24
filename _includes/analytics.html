@@ -1,0 +1,23 @@
+{% assign measurement_id = site.google_analytics_id | strip %}
+{% if measurement_id != "" %}
+<script async src="https://www.googletagmanager.com/gtag/js?id={{ measurement_id | url_encode }}"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag() { window.dataLayer.push(arguments); }
+  gtag('js', new Date());
+  // GA4 enhanced measurement handles project navigation through the History API.
+  gtag('config', {{ measurement_id | jsonify }}, {
+    allow_google_signals: false,
+    allow_ad_personalization_signals: false
+  });
+
+  document.addEventListener('click', function (event) {
+    var link = event.target.closest('a[href^="mailto:"]');
+    if (!link) return;
+    gtag('event', 'contact_click', {
+      contact_method: 'email',
+      link_location: link.closest('[data-sheet="info"]') ? 'info' : 'page'
+    });
+  });
+</script>
+{% endif %}

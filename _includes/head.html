@@ -64,3 +64,6 @@
   "sameAs": [{{ site.linkedin | jsonify }}, {{ site.github | jsonify }}, {{ site.twitter | jsonify }}]
 }
 </script>
+{% if jekyll.environment == "production" and site.google_analytics_id %}
+  {% include analytics.html %}
+{% endif %}

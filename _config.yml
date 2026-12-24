@@ -25,6 +25,7 @@ description: >- # this means to ignore newlines until "baseurl:"
   Full-stack development, frontend engineering, backend systems, and practical AI integrations.
 baseurl: "" # the subpath of your site, e.g. /blog
 url: "https://andrewtechful.com" # the base hostname & protocol for your site, e.g. http://example.com
+google_analytics_id: "G-P479Z9MZ5M" # Public GA4 measurement ID (G-...). Leave blank to disable.
 twitter_username: nimbleglide
 github_username: andrewngabriel
 linkedin: https://www.linkedin.com/in/andrewngabriel
